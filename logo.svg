@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="kamPetal" x1="18" y1="18" x2="102" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffd6e7"/>
+      <stop offset="55%" stop-color="#f585b8"/>
+      <stop offset="100%" stop-color="#d9447a"/>
+    </linearGradient>
+    <linearGradient id="kamGold" x1="36" y1="10" x2="84" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f6d388"/>
+      <stop offset="50%" stop-color="#d99a5b"/>
+      <stop offset="100%" stop-color="#b87346"/>
+    </linearGradient>
+    <radialGradient id="kamCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="100%" stop-color="#ffe6f0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Delicate outer aureole ring -->
+  <circle cx="60" cy="64" r="46" stroke="url(#kamGold)" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+
+  <!-- Outer Camellia Petals (8 symmetrical soft petals) -->
+  <g stroke="url(#kamGold)" stroke-width="1.2" opacity="0.92">
+    <path d="M60 22 C70 22 76 34 60 48 C44 34 50 22 60 22 Z" fill="url(#kamPetal)" fill-opacity="0.22"/>
+    <path d="M60 106 C70 106 76 94 60 80 C44 94 50 106 60 106 Z" fill="url(#kamPetal)" fill-opacity="0.22"/>
+    <path d="M18 64 C18 54 30 48 44 64 C30 80 18 74 18 64 Z" fill="url(#kamPetal)" fill-opacity="0.22"/>
+    <path d="M102 64 C102 54 90 48 76 64 C90 80 102 74 102 64 Z" fill="url(#kamPetal)" fill-opacity="0.22"/>
+    <path d="M30 34 C37 27 49 32 49 52 C29 52 23 41 30 34 Z" fill="url(#kamPetal)" fill-opacity="0.34"/>
+    <path d="M90 34 C83 27 71 32 71 52 C91 52 97 41 90 34 Z" fill="url(#kamPetal)" fill-opacity="0.34"/>
+    <path d="M30 94 C37 101 49 96 49 76 C29 76 23 87 30 94 Z" fill="url(#kamPetal)" fill-opacity="0.34"/>
+    <path d="M90 94 C83 101 71 96 71 76 C91 76 97 87 90 94 Z" fill="url(#kamPetal)" fill-opacity="0.34"/>
+  </g>
+
+  <!-- Inner Porcelain Medallion -->
+  <circle cx="60" cy="64" r="24" fill="url(#kamCore)" stroke="url(#kamGold)" stroke-width="1.6"/>
+  <circle cx="60" cy="64" r="20.5" stroke="#d9447a" stroke-width="0.7" stroke-opacity="0.35"/>
+
+  <!-- Delicate Royal Crown perched cleanly above flower -->
+  <path d="M49 20 L46.5 11.5 L54 15.5 L60 8 L66 15.5 L73.5 11.5 L71 20 Z"
+        fill="url(#kamGold)" stroke="#fffdf9" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="60" cy="6.8" r="1.6" fill="#d9447a"/>
+  <circle cx="46" cy="10.4" r="1.3" fill="#d9447a"/>
+  <circle cx="74" cy="10.4" r="1.3" fill="#d9447a"/>
+
+  <!-- Fine Serif/Calligraphic Monogram K -->
+  <path d="M53.5 52.5 V75.5 M53.5 64 L66.5 52.5 M57.5 60.5 L67.5 75.5"
+        stroke="#382042" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 52.5 H56 M51 75.5 H56 M64 52.5 H68.5 M64.5 75.5 H69.5"
+        stroke="url(#kamGold)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

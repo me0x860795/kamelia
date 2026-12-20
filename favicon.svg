@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="favBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff4f9"/>
+      <stop offset="100%" stop-color="#f7dff0"/>
+    </linearGradient>
+    <linearGradient id="favGold" x1="16" y1="6" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5c66b"/>
+      <stop offset="100%" stop-color="#c97f45"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#favBg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="url(#favGold)" stroke-width="1.5" stroke-opacity="0.65"/>
+  <!-- Minimalist Camellia petals -->
+  <circle cx="32" cy="35" r="18" fill="#f79dc5" fill-opacity="0.28" stroke="url(#favGold)" stroke-width="1.4"/>
+  <circle cx="32" cy="35" r="13" fill="#fffdf9" stroke="#d9447a" stroke-width="1.2"/>
+  <!-- Crown -->
+  <path d="M25 14 L23.5 9 L28.5 11.5 L32 6.5 L35.5 11.5 L40.5 9 L39 14 Z" fill="url(#favGold)"/>
+  <!-- K -->
+  <path d="M28 28.5 V41.5 M28 35 L36.5 28.5 M30.5 33 L37 41.5" stroke="#382042" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
