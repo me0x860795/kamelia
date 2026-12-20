@@ -1,0 +1,50 @@
+{
+  "albums": [
+    { "id": "sarbatori", "title": "Sărbători & Iarnă" },
+    { "id": "aniversari", "title": "Aniversări & Tort" },
+    { "id": "natura", "title": "Copilărie & Natură" },
+    { "id": "noi", "title": "Momente noi" }
+  ],
+  "photos": [
+    {
+      "src": "images/kamelia-02.jpg",
+      "album": "sarbatori",
+      "caption": "Magia sărbătorilor de iarnă",
+      "alt": "Kamelia lângă bradul de Crăciun cu luminițe aurii",
+      "position": "center 16%",
+      "orientation": "portrait"
+    },
+    {
+      "src": "images/kamelia-03.jpg",
+      "album": "aniversari",
+      "caption": "Primul tortuleț de poveste",
+      "alt": "Kamelia cu un tortuleț alb de studio",
+      "position": "center 24%",
+      "orientation": "landscape"
+    },
+    {
+      "src": "images/kamelia-04.jpg",
+      "album": "natura",
+      "caption": "Zâmbet de vară",
+      "alt": "Portret cu Kamelia purtând bentiță roșie cu fundă",
+      "position": "center 20%",
+      "orientation": "portrait"
+    },
+    {
+      "src": "images/kamelia-01.jpg",
+      "album": "natura",
+      "caption": "La ceai cu prietenii",
+      "alt": "Kamelia jucându-se cu ceșcuțe de ceai",
+      "position": "center 15%",
+      "orientation": "portrait"
+    },
+    {
+      "src": "images/kamelia-05.jpg",
+      "album": "natura",
+      "caption": "Printre flori de lavandă",
+      "alt": "Kamelia râzând într-o căruță de lemn lângă un câmp de lavandă",
+      "position": "center 14%",
+      "orientation": "portrait"
+    }
+  ]
+}

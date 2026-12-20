@@ -1,0 +1,21 @@
+{
+  "name": "Kamelia — Povestea unei Prințese",
+  "short_name": "Kamelia",
+  "description": "Aniversarea Kameliei — albume foto, tort interactiv și cartea de urări",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffafd",
+  "theme_color": "#d53f77",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

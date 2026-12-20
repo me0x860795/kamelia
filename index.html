@@ -3,1706 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kamelia — La mulți ani!</title>
-  <meta name="description" content="Sărbătorim o prințesă specială: Kamelia! Numărătoare inversă, album foto, tort interactiv și cartea de urări de la familie și prieteni.">
-  <meta name="theme-color" content="#fff9fc">
-  <meta property="og:title" content="Kamelia — La mulți ani!">
-  <meta property="og:description" content="Trei ani plini de zâmbete, joacă și magie! Intră să vezi albumul Kameliei și lasă o felicitare cu drag.">
+  <title>Kamelia — Povestea unei Prințese</title>
+  <meta name="description" content="Sărbătorim o prințesă specială: Kamelia! Numărătoare inversă spre aniversarea de 4 ani, albume foto organizate, tort cu artificii, aprecieri și cartea de urări.">
+  <meta name="theme-color" content="#faf6f2">
+  <meta property="og:title" content="Kamelia — La mulți ani! 🌸">
+  <meta property="og:description" content="Intră în lumea Kameliei: albume foto magice, tort interactiv cu artificii și cartea de urări pentru aniversarea ei!">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kamelia.md/">
   <meta property="og:image" content="https://kamelia.md/images/kamelia-02.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kamelia — La mulți ani!">
+  <meta name="twitter:description" content="Albume foto, tort interactiv cu artificii și urări pentru Kamelia.">
+  <meta name="twitter:image" content="https://kamelia.md/images/kamelia-02.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-:root {
-  --bg-ivory: #fffcf8;
-  --bg-blush: #fff2f7;
-  --bg-lavender: #f5efff;
-  --bg-sky: #eef8fd;
-
-  --surface: rgba(255, 253, 250, 0.88);
-  --surface-solid: #fffdfa;
-  --surface-tint: rgba(255, 245, 250, 0.72);
-
-  --ink: #331c3d;
-  --ink-muted: #654a72;
-  --ink-soft: #8e7299;
-
-  --rose: #d53f77;
-  --rose-bright: #ef6ca3;
-  --rose-deep: #ad275b;
-  --rose-tint: #ffe3ef;
-
-  --gold: #cf9553;
-  --gold-light: #f6d58f;
-  --lavender: #b48ef4;
-  --lavender-tint: #efe6ff;
-  --butter: #f5b63b;
-  --sky: #6bc0e5;
-
-  --hairline: rgba(213, 63, 119, 0.13);
-  --hairline-gold: rgba(207, 149, 83, 0.28);
-  --border-card: rgba(255, 255, 255, 0.94);
-
-  --shadow-xs: 0 4px 14px rgba(114, 48, 88, 0.05);
-  --shadow-sm: 0 10px 28px rgba(114, 48, 88, 0.07);
-  --shadow-md: 0 18px 46px rgba(114, 48, 88, 0.11);
-  --shadow-lg: 0 28px 72px rgba(102, 42, 78, 0.15);
-
-  --radius-sm: 14px;
-  --radius-md: 22px;
-  --radius-lg: 30px;
-  --radius-pill: 999px;
-
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-display: 'Fredoka', system-ui, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  overflow-x: clip;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  min-height: 100vh;
-  overflow-x: clip;
-  font-family: var(--font-sans);
-  font-weight: 400;
-  color: var(--ink);
-  line-height: 1.65;
-  background:
-    radial-gradient(circle at 12% 8%, rgba(255, 206, 229, 0.5) 0%, transparent 42%),
-    radial-gradient(circle at 88% 12%, rgba(204, 174, 246, 0.42) 0%, transparent 40%),
-    radial-gradient(circle at 82% 62%, rgba(164, 222, 242, 0.32) 0%, transparent 44%),
-    radial-gradient(circle at 16% 84%, rgba(249, 221, 152, 0.28) 0%, transparent 42%),
-    linear-gradient(180deg, #fffafd 0%, #faf4ff 52%, #f5fafe 100%);
-  position: relative;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-button,
-input,
-textarea {
-  font-family: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-code {
-  font-size: 0.88em;
-  padding: 2px 7px;
-  border-radius: 7px;
-  background: rgba(213, 63, 119, 0.08);
-  color: var(--rose-deep);
-  font-weight: 600;
-}
-
-:focus-visible {
-  outline: 2.5px solid var(--rose-bright);
-  outline-offset: 3px;
-}
-
-.ui-icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-
-.ui-icon--sm {
-  width: 16px;
-  height: 16px;
-}
-
-.ui-icon--xs {
-  width: 14px;
-  height: 14px;
-}
-
-/* ---------- Ambient Canvas & Floating Decorations ---------- */
-#confettiCanvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 60;
-}
-
-.ambient-bg {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.ambient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(65px);
-  opacity: 0.44;
-  animation: driftOrb 20s ease-in-out infinite alternate;
-}
-
-.ambient-orb--1 { width: 360px; height: 360px; background: #ffd8ea; top: -90px; left: -100px; }
-.ambient-orb--2 { width: 400px; height: 400px; background: #e5d4ff; top: 20%; right: -130px; animation-delay: -6s; }
-.ambient-orb--3 { width: 330px; height: 330px; background: #d2f0fc; bottom: 8%; left: -100px; animation-delay: -11s; }
-
-@keyframes driftOrb {
-  0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(26px, 22px) scale(1.07); }
-}
-
-.ambient-balloon {
-  position: absolute;
-  bottom: -140px;
-  width: 40px;
-  height: 52px;
-  border-radius: 50% 50% 48% 48% / 58% 58% 42% 42%;
-  opacity: 0.34;
-  box-shadow: inset -5px -7px 10px rgba(0, 0, 0, 0.06), inset 5px 5px 8px rgba(255, 255, 255, 0.5);
-  animation: floatBalloon linear infinite;
-}
-
-.ambient-balloon::after {
-  content: '';
-  position: absolute;
-  bottom: -28px;
-  left: 50%;
-  width: 1px;
-  height: 28px;
-  background: rgba(101, 74, 114, 0.22);
-}
-
-@keyframes floatBalloon {
-  0% { transform: translateY(0) translateX(0) rotate(-3deg); opacity: 0; }
-  8% { opacity: 0.34; }
-  50% { transform: translateY(-60vh) translateX(16px) rotate(3deg); opacity: 0.34; }
-  92% { opacity: 0.28; }
-  100% { transform: translateY(-125vh) translateX(-14px) rotate(-3deg); opacity: 0; }
-}
-
-/* ---------- Layout & Fine Dividers ---------- */
-.page-shell {
-  position: relative;
-  z-index: 2;
-}
-
-.wrap {
-  width: 100%;
-  max-width: 1180px;
-  margin-inline: auto;
-  padding-inline: clamp(16px, 3.5vw, 36px);
-}
-
-.section {
-  padding-block: clamp(28px, 4.5vw, 56px);
-  scroll-margin-top: 88px;
-}
-
-.botanical-divider {
-  max-width: 780px;
-  margin: 4px auto;
-  padding-inline: 24px;
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  opacity: 0.72;
-}
-
-.divider-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--hairline-gold), transparent);
-}
-
-.section-header {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto clamp(22px, 3.2vw, 36px);
-}
-
-.section-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 15px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--hairline-gold);
-  box-shadow: var(--shadow-xs);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--rose);
-  margin-bottom: 12px;
-}
-
-.kicker-dot {
-  opacity: 0.45;
-}
-
-.section-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  margin-bottom: 10px;
-}
-
-.section-subtitle {
-  font-size: clamp(0.95rem, 1.9vw, 1.05rem);
-  color: var(--ink-muted);
-  font-weight: 500;
-}
-
-/* ---------- Sticky Glass Navbar & Brand Lockup ---------- */
-.site-header {
-  position: sticky;
-  top: 12px;
-  z-index: 40;
-  padding-inline: clamp(12px, 3vw, 24px);
-  padding-top: 12px;
-}
-
-.navbar {
-  max-width: 1180px;
-  margin-inline: auto;
-  background: rgba(255, 252, 249, 0.84);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.94);
-  box-shadow: 0 10px 32px rgba(102, 42, 78, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  border-radius: var(--radius-pill);
-  padding: 7px 10px 7px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.brand-logo {
-  width: 40px;
-  height: 40px;
-  filter: drop-shadow(0 4px 10px rgba(213, 63, 119, 0.16));
-  transition: transform 0.3s ease;
-}
-
-.brand:hover .brand-logo {
-  transform: rotate(-4deg) scale(1.04);
-}
-
-.brand-wordmark {
-  display: flex;
-  flex-direction: column;
-  line-height: 1;
-}
-
-.brand-name {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 1.28rem;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.brand-sub {
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-top: 3px;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.nav-link {
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  transition: background-color 0.2s ease, color 0.2s ease;
-  white-space: nowrap;
-}
-
-.nav-link:hover,
-.nav-link.is-active {
-  background: var(--rose-tint);
-  color: var(--rose-deep);
-}
-
-.nav-badge {
-  display: inline-block;
-  margin-left: 4px;
-  padding: 1px 7px;
-  border-radius: var(--radius-pill);
-  background: var(--rose);
-  color: #fff;
-  font-size: 0.72rem;
-  font-family: var(--font-display);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.icon-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 38px;
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline);
-  background: #fff;
-  color: var(--ink);
-  font-size: 0.83rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
-  box-shadow: var(--shadow-xs);
-}
-
-.icon-pill:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-sm);
-}
-
-.icon-pill.is-playing {
-  background: linear-gradient(135deg, var(--lavender-tint), var(--rose-tint));
-  border-color: rgba(180, 142, 244, 0.5);
-  color: var(--rose-deep);
-}
-
-.icon-pill--accent {
-  background: linear-gradient(135deg, var(--rose), var(--rose-bright));
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 0 8px 18px rgba(213, 63, 119, 0.28);
-}
-
-.mobile-dock {
-  display: none;
-}
-
-/* ---------- Festive Bunting ---------- */
-.bunting {
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-  margin: 14px auto 2px;
-  padding-inline: 12px;
-}
-
-.bunting span {
-  width: 0;
-  height: 0;
-  border-left: 11px solid transparent;
-  border-right: 11px solid transparent;
-  border-top: 17px solid var(--rose-bright);
-  border-radius: 2px;
-  transform-origin: top center;
-  animation: sway 3.6s ease-in-out infinite;
-  opacity: 0.88;
-}
-
-.bunting span:nth-child(2n) { border-top-color: var(--lavender); animation-delay: 0.25s; }
-.bunting span:nth-child(3n) { border-top-color: var(--gold-light); animation-delay: 0.5s; }
-.bunting span:nth-child(4n) { border-top-color: var(--sky); animation-delay: 0.75s; }
-
-@keyframes sway {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
-}
-
-/* ---------- Hero Section ---------- */
-.hero {
-  padding-top: clamp(14px, 2.2vw, 28px);
-  padding-bottom: clamp(24px, 4vw, 48px);
-  scroll-margin-top: 96px;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(24px, 4vw, 52px);
-  align-items: center;
-}
-
-.hero-content {
-  background: var(--surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  padding: clamp(26px, 4vw, 44px);
-  box-shadow: var(--shadow-lg);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-content::before {
-  content: '';
-  position: absolute;
-  inset: 11px;
-  border-radius: 21px;
-  border: 1px solid var(--hairline-gold);
-  pointer-events: none;
-}
-
-.corner-flourish {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border-color: var(--gold);
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-.corner-flourish--tl {
-  top: 18px;
-  left: 18px;
-  border-top: 1.5px solid var(--gold);
-  border-left: 1.5px solid var(--gold);
-  border-top-left-radius: 6px;
-}
-
-.corner-flourish--br {
-  bottom: 18px;
-  right: 18px;
-  border-bottom: 1.5px solid var(--gold);
-  border-right: 1.5px solid var(--gold);
-  border-bottom-right-radius: 6px;
-}
-
-.hero-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 15px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #e5f5fd, #f6edff);
-  border: 1px solid rgba(107, 192, 229, 0.25);
-  color: #1c536d;
-  font-size: 0.84rem;
-  font-weight: 600;
-  margin-bottom: 16px;
-}
-
-.hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(2.15rem, 5vw, 3.55rem);
-  font-weight: 600;
-  line-height: 1.08;
-  color: var(--rose);
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-}
-
-.hero-name {
-  display: inline-block;
-  color: var(--ink);
-  font-style: italic;
-  position: relative;
-  z-index: 1;
-}
-
-.hero-name::after {
-  content: '';
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  bottom: 4px;
-  height: 11px;
-  background: linear-gradient(90deg, rgba(246, 213, 143, 0.78), rgba(255, 198, 224, 0.7));
-  border-radius: 8px;
-  z-index: -1;
-}
-
-.hero-subtitle {
-  font-size: clamp(1rem, 2vw, 1.16rem);
-  color: var(--ink-muted);
-  font-weight: 500;
-  margin-bottom: 24px;
-}
-
-/* Age + Countdown Glass Panel */
-.celebration-panel {
-  display: grid;
-  grid-template-columns: auto 1px minmax(0, 1fr);
-  gap: 20px;
-  align-items: center;
-  background: linear-gradient(145deg, rgba(255, 246, 250, 0.94), rgba(246, 240, 255, 0.9));
-  border: 1px solid var(--hairline);
-  border-radius: 22px;
-  padding: 18px 20px;
-  margin-bottom: 24px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.celebration-divider {
-  width: 1px;
-  height: 76px;
-  background: linear-gradient(180deg, transparent, var(--hairline-gold), transparent);
-}
-
-.age-medallion {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  min-width: 106px;
-}
-
-.age-circle {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #fff2b8, var(--butter) 62%, #e08d10 100%);
-  border: 3.5px solid #fffdf9;
-  box-shadow: 0 10px 24px rgba(245, 182, 59, 0.36), 0 0 0 1px rgba(207, 149, 83, 0.25);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-size: 2.65rem;
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 2px 4px rgba(130, 74, 0, 0.22);
-  animation: gentlePulse 3s ease-in-out infinite;
-  margin-bottom: 8px;
-}
-
-@keyframes gentlePulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.045); }
-}
-
-.age-caption {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--rose-deep);
-  line-height: 1.25;
-}
-
-.timer-block {
-  min-width: 0;
-}
-
-.timer-label {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.timer-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.timer-tile {
-  background: linear-gradient(155deg, #c197f6, var(--rose));
-  color: #fff;
-  border-radius: 15px;
-  padding: 11px 6px;
-  text-align: center;
-  box-shadow: 0 8px 16px rgba(173, 66, 134, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.timer-tile .num {
-  font-family: var(--font-display);
-  font-size: clamp(1.32rem, 2.8vw, 1.8rem);
-  font-weight: 600;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.timer-tile .unit {
-  font-size: 0.64rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  opacity: 0.92;
-  margin-top: 5px;
-  font-weight: 700;
-}
-
-.phase-message {
-  display: none;
-  padding: 14px;
-  border-radius: 16px;
-  background: linear-gradient(145deg, rgba(246, 213, 143, 0.25), rgba(255, 198, 224, 0.28));
-  border: 1px solid var(--hairline-gold);
-}
-
-.phase-title {
-  font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--rose-deep);
-  margin-bottom: 4px;
-}
-
-.phase-text {
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-}
-
-/* Hero CTA Row */
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 46px;
-  padding: 11px 23px;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
-
-.btn--primary {
-  background: linear-gradient(135deg, var(--rose), var(--rose-bright));
-  color: #fff;
-  box-shadow: 0 10px 22px rgba(213, 63, 119, 0.28);
-}
-
-.btn--secondary {
-  background: #fff;
-  color: var(--ink);
-  border: 1px solid var(--hairline-gold);
-  box-shadow: var(--shadow-xs);
-}
-
-/* Hero Right: Museum Polaroid Showcase */
-.hero-showcase {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 14px;
-}
-
-.polaroid-back {
-  position: absolute;
-  width: 82%;
-  max-width: 332px;
-  aspect-ratio: 4 / 5;
-  border-radius: 26px;
-  overflow: hidden;
-  background: #fffdfa;
-  padding: 10px;
-  border: 1px solid var(--hairline-gold);
-  box-shadow: var(--shadow-md);
-  transform: rotate(6.5deg) translate(22px, 14px);
-  opacity: 0.88;
-}
-
-.polaroid-back img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 24%;
-  border-radius: 18px;
-}
-
-.polaroid-main {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 374px;
-  background: #fffdfa;
-  padding: 13px 13px 16px;
-  border-radius: 28px;
-  border: 1px solid var(--hairline-gold);
-  box-shadow: var(--shadow-lg);
-  transform: rotate(-1.2deg);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  cursor: pointer;
-}
-
-.polaroid-main:hover {
-  transform: rotate(0deg) translateY(-4px);
-}
-
-.polaroid-frame {
-  position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: var(--bg-blush);
-  border: 1px solid rgba(207, 149, 83, 0.16);
-}
-
-.polaroid-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 16%;
-  transition: transform 0.55s ease;
-}
-
-.polaroid-main:hover .polaroid-frame img {
-  transform: scale(1.03);
-}
-
-.polaroid-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 13px 6px 2px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--ink);
-  white-space: nowrap;
-}
-
-.polaroid-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--rose-deep);
-  background: var(--rose-tint);
-  padding: 4px 11px;
-  border-radius: var(--radius-pill);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.floating-chip {
-  position: absolute;
-  z-index: 3;
-  background: rgba(255, 253, 250, 0.96);
-  border: 1px solid var(--hairline-gold);
-  box-shadow: 0 10px 24px rgba(114, 48, 88, 0.14);
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.floating-chip--top {
-  top: 4px;
-  right: 8px;
-  animation: bob 4s ease-in-out infinite;
-}
-
-@keyframes bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-/* ---------- Story / Keepsake Letter Section ---------- */
-.story-card {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  padding: clamp(26px, 4.5vw, 46px);
-  box-shadow: var(--shadow-md);
-  position: relative;
-}
-
-.story-top {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 34px);
-  align-items: center;
-  margin-bottom: 28px;
-}
-
-.story-crest {
-  width: 88px;
-  height: 88px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  filter: drop-shadow(0 10px 18px rgba(213, 63, 119, 0.16));
-}
-
-.story-quote {
-  font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 2.2vw, 1.34rem);
-  line-height: 1.7;
-  color: var(--ink);
-  font-weight: 400;
-}
-
-.story-signature {
-  margin-top: 10px;
-  font-weight: 700;
-  color: var(--rose);
-  font-size: 0.96rem;
-  letter-spacing: 0.02em;
-}
-
-.milestones-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.milestone-card {
-  background: #fffdfa;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-md);
-  padding: 20px;
-  box-shadow: var(--shadow-xs);
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.milestone-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  color: var(--ink);
-}
-
-.milestone-icon--pink { background: var(--rose-tint); color: var(--rose-deep); }
-.milestone-icon--lavender { background: var(--lavender-tint); color: #6741a8; }
-.milestone-icon--sky { background: var(--bg-sky); color: #206b8d; }
-
-.milestone-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.02rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 3px;
-}
-
-.milestone-card p {
-  font-size: 0.89rem;
-  color: var(--ink-muted);
-}
-
-/* ---------- Interactive Cake & Celebration Studio ---------- */
-.studio-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  align-items: stretch;
-}
-
-.studio-card {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  padding: clamp(24px, 3.5vw, 36px);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  text-align: center;
-}
-
-.studio-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.42rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.studio-desc {
-  font-size: 0.94rem;
-  color: var(--ink-muted);
-  max-width: 36ch;
-  margin-bottom: 16px;
-}
-
-.cake-stage {
-  position: relative;
-  width: 240px;
-  max-width: 100%;
-  margin: 6px auto 12px;
-  cursor: pointer;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.2s ease;
-}
-
-.cake-stage:hover {
-  transform: scale(1.03);
-}
-
-.cake-stage svg {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 16px 24px rgba(138, 60, 108, 0.16));
-}
-
-.svg-flame {
-  transform-origin: 120px 42px;
-  animation: svgFlicker 0.65s ease-in-out infinite alternate;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.cake-stage.is-blown .svg-flame { opacity: 0; transform: scale(0.2); animation: none; }
-.svg-flame-glow { transition: opacity 0.3s ease; animation: glowPulse 1.6s ease-in-out infinite alternate; }
-.cake-stage.is-blown .svg-flame-glow { opacity: 0; animation: none; }
-.smoke-group { opacity: 0; pointer-events: none; }
-.cake-stage.is-blown .smoke-group { animation: riseSmoke 1.8s ease-out forwards; }
-
-@keyframes svgFlicker {
-  0% { transform: scale(1) rotate(-3deg); }
-  100% { transform: scale(1.08, 1.14) rotate(3deg); }
-}
-
-@keyframes glowPulse {
-  0% { opacity: 0.45; transform: scale(0.95); }
-  100% { opacity: 0.85; transform: scale(1.08); }
-}
-
-@keyframes riseSmoke {
-  0% { opacity: 0; transform: translateY(4px) scale(0.7); }
-  25% { opacity: 0.75; }
-  100% { opacity: 0; transform: translateY(-28px) scale(1.3); }
-}
-
-.cake-status {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--rose-deep);
-  min-height: 24px;
-  margin-bottom: 14px;
-}
-
-.gif-frame {
-  width: 100%;
-  max-width: 274px;
-  aspect-ratio: 1 / 1;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 6px solid #fffdfa;
-  box-shadow: var(--shadow-md);
-  background: linear-gradient(135deg, var(--rose-tint), var(--lavender-tint));
-  margin-block: 8px 18px;
-}
-
-.gif-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.emoji-ribbon {
-  display: inline-flex;
-  gap: 12px;
-  font-size: 1.38rem;
-  padding: 7px 18px;
-  border-radius: var(--radius-pill);
-  background: #fffdfa;
-  border: 1px solid var(--hairline-gold);
-  margin-bottom: 16px;
-}
-
-/* ---------- Dynamic Hole-Free Photo Album ---------- */
-.album-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.album-card {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  background: #fffdfa;
-  padding: 8px;
-  border: 1px solid var(--hairline-gold);
-  box-shadow: var(--shadow-md);
-  cursor: pointer;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-}
-
-.album-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-}
-
-.album-card--wide {
-  grid-column: span 3;
-  aspect-ratio: 5 / 4;
-}
-
-.album-card--std {
-  grid-column: span 2;
-  aspect-ratio: 4 / 5;
-}
-
-.album-card--full {
-  grid-column: span 6;
-  aspect-ratio: 16 / 9;
-  max-height: 520px;
-}
-
-.album-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 17px;
-  overflow: hidden;
-  background: var(--bg-blush);
-}
-
-.album-inner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.album-card:hover .album-inner img {
-  transform: scale(1.045);
-}
-
-.album-overlay {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 36px 15px 13px;
-  background: linear-gradient(180deg, transparent 0%, rgba(36, 16, 46, 0.68) 100%);
-  color: #fff;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.album-caption {
-  font-family: var(--font-serif);
-  font-size: 0.98rem;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.album-zoom {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(6px);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-/* ---------- Guestbook Section ---------- */
-.guestbook-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 28px;
-  align-items: start;
-}
-
-.composer-card {
-  position: sticky;
-  top: 86px;
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  padding: clamp(24px, 3.5vw, 34px);
-  box-shadow: var(--shadow-md);
-}
-
-.composer-card h3 {
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.composer-sub {
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-  margin-bottom: 18px;
-}
-
-.field {
-  margin-bottom: 14px;
-}
-
-.field-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.char-count {
-  font-size: 0.76rem;
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
-.input,
-.textarea {
-  width: 100%;
-  border-radius: 15px;
-  border: 1px solid var(--hairline);
-  background: #fffdfa;
-  color: var(--ink);
-  padding: 12px 15px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.input:focus,
-.textarea:focus {
-  outline: none;
-  border-color: var(--rose-bright);
-  box-shadow: 0 0 0 4px rgba(239, 108, 163, 0.16);
-}
-
-.textarea {
-  min-height: 116px;
-  resize: vertical;
-}
-
-.honeypot {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.sticker-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.sticker-label {
-  font-size: 0.79rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  margin-right: 2px;
-}
-
-.sticker-chip {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  border: 1px solid var(--hairline);
-  background: #fffdfa;
-  font-size: 1.02rem;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-.sticker-chip:hover {
-  transform: scale(1.1);
-  background: var(--rose-tint);
-}
-
-.form-feedback {
-  display: none;
-  padding: 11px 14px;
-  border-radius: 14px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  margin-bottom: 14px;
-}
-
-.form-feedback.is-visible { display: block; }
-.form-feedback--success { background: #e9fbf2; color: #16653d; border: 1px solid #a7ebd0; }
-.form-feedback--error { background: #ffedf2; color: #a61e4d; border: 1px solid #ffc0d3; }
-
-.btn--full { width: 100%; }
-.btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-
-/* Wishes Feed */
-.wishes-panel {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius-lg);
-  padding: clamp(22px, 3.5vw, 32px);
-  box-shadow: var(--shadow-md);
-}
-
-.wishes-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.wishes-header h3 {
-  font-family: var(--font-serif);
-  font-size: 1.28rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.wishes-count {
-  padding: 5px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--rose-tint);
-  color: var(--rose-deep);
-  font-family: var(--font-display);
-  font-size: 0.86rem;
-}
-
-.wishes-list {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.wish-item {
-  background: #fffdfa;
-  border: 1px solid var(--hairline);
-  border-radius: 19px;
-  padding: 15px 17px;
-  box-shadow: var(--shadow-xs);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-  animation: fadeSlideUp 0.35s ease both;
-}
-
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.wish-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
-  color: #fff;
-  flex-shrink: 0;
-  box-shadow: 0 6px 14px rgba(114, 48, 88, 0.14);
-}
-
-.wish-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 6px 12px;
-  margin-bottom: 4px;
-}
-
-.wish-author {
-  font-weight: 700;
-  color: var(--rose-deep);
-  font-size: 0.96rem;
-}
-
-.wish-date {
-  font-size: 0.76rem;
-  color: var(--ink-soft);
-  font-weight: 500;
-}
-
-.wish-body {
-  color: var(--ink);
-  font-size: 0.94rem;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
-}
-
-.wishes-state {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 28px 16px;
-  color: var(--ink-muted);
-  font-weight: 500;
-}
-
-/* ---------- Footer ---------- */
-.site-footer {
-  padding: 24px 16px 46px;
-  color: var(--ink-muted);
-  font-size: 0.88rem;
-}
-
-.footer-inner {
-  max-width: 1180px;
-  margin-inline: auto;
-  padding-top: 22px;
-  border-top: 1px solid var(--hairline-gold);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.back-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--hairline-gold);
-  font-weight: 600;
-  color: var(--rose-deep);
-}
-
-/* ---------- Root-Level True Fullscreen Lightbox ---------- */
-.photo-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(23, 12, 29, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(16px, 4vw, 40px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.24s ease, visibility 0.24s ease;
-}
-
-.photo-modal.is-open {
-  opacity: 1;
-  visibility: visible;
-}
-
-.modal-stage {
-  position: relative;
-  max-width: min(92vw, 960px);
-  max-height: 86vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.modal-stage img {
-  max-width: 100%;
-  max-height: calc(86vh - 64px);
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 20px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(255, 255, 255, 0.24);
-}
-
-.modal-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  color: #fff;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.modal-counter {
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.14);
-  font-size: 0.82rem;
-}
-
-.modal-btn {
-  position: fixed;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  font-size: 1.5rem;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: background-color 0.18s ease, transform 0.18s ease;
-  z-index: 102;
-}
-
-.modal-btn:hover { background: rgba(255, 255, 255, 0.26); transform: scale(1.06); }
-.modal-close { top: 20px; right: 20px; font-size: 1.7rem; }
-.modal-prev { left: 20px; top: 50%; transform: translateY(-50%); }
-.modal-next { right: 20px; top: 50%; transform: translateY(-50%); }
-.modal-prev:hover, .modal-next:hover { transform: translateY(-50%) scale(1.06); }
-
-/* ---------- Responsive Breakpoints ---------- */
-@media (max-width: 960px) {
-  .nav-links { display: none; }
-
-  .hero-grid,
-  .studio-grid,
-  .guestbook-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-showcase {
-    order: -1;
-    padding: 4px 12px 10px;
-  }
-
-  .polaroid-back {
-    max-width: 244px;
-    transform: rotate(6deg) translate(16px, 10px);
-  }
-
-  .polaroid-main { max-width: 286px; }
-  .milestones-grid { grid-template-columns: 1fr; }
-
-  .album-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .album-card--wide,
-  .album-card--std,
-  .album-card--full {
-    grid-column: span 1;
-    aspect-ratio: 4 / 5;
-    max-height: none;
-  }
-
-  .album-card--tablet-span2 {
-    grid-column: span 2;
-    aspect-ratio: 3 / 2;
-  }
-
-  .composer-card { position: static; }
-
-  .mobile-dock {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: max(10px, env(safe-area-inset-bottom));
-    z-index: 45;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-    padding: 6px;
-    border-radius: var(--radius-pill);
-    background: rgba(255, 252, 249, 0.94);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.96);
-    box-shadow: 0 14px 36px rgba(102, 38, 82, 0.18);
-  }
-
-  .dock-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 7px 4px;
-    border-radius: var(--radius-pill);
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--ink-muted);
-  }
-
-  .dock-link.is-active {
-    background: var(--rose-tint);
-    color: var(--rose-deep);
-  }
-
-  .site-footer { padding-bottom: 94px; }
-}
-
-@media (max-width: 600px) {
-  .celebration-panel {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 14px;
-    padding: 16px 14px;
-  }
-
-  .celebration-divider { display: none; }
-  .timer-label { justify-content: center; }
-  .timer-tile { padding: 10px 4px; border-radius: 14px; }
-  .hero-actions .btn { width: 100%; }
-
-  .polaroid-caption {
-    font-size: 0.92rem;
-    padding: 11px 4px 2px;
-  }
-
-  .polaroid-hint {
-    font-size: 0.72rem;
-    padding: 3px 9px;
-  }
-
-  .story-top {
-    grid-template-columns: 1fr;
-    text-align: center;
-    justify-items: center;
-  }
-
-  .album-grid { grid-template-columns: 1fr; }
-
-  .album-card--wide,
-  .album-card--std,
-  .album-card--full,
-  .album-card--tablet-span2 {
-    grid-column: span 1;
-    aspect-ratio: 4 / 5;
-  }
-
-  .album-card.is-landscape {
-    aspect-ratio: 4 / 3;
-  }
-
-  .input,
-  .textarea {
-    font-size: 16px;
-  }
-
-  .icon-pill-text { display: none; }
-  .sticker-bar { gap: 6px; }
-  .sticker-label { font-size: 0.74rem; }
-  .sticker-chip { width: 31px; height: 31px; font-size: 0.94rem; }
-
-  .footer-inner {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .modal-prev { left: 10px; }
-  .modal-next { right: 10px; }
-  .modal-close { top: 12px; right: 12px; }
-  .modal-btn { width: 42px; height: 42px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-  <div class="ambient-bg" id="ambientBg" aria-hidden="true">
-    <div class="ambient-orb ambient-orb--1"></div>
-    <div class="ambient-orb ambient-orb--2"></div>
-    <div class="ambient-orb ambient-orb--3"></div>
+  <div class="atelier-backdrop" aria-hidden="true">
+    <img src="assets/floral-atelier-bg.jpg" alt="" class="atelier-bg-img">
+    <div class="atelier-veil"></div>
   </div>
+
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true"></div>
 
   <div class="page-shell">
 
@@ -1718,34 +48,40 @@ code {
 
         <div class="nav-links">
           <a href="#acasa" class="nav-link is-active">Acasă</a>
-          <a href="#poveste" class="nav-link">Povestea</a>
-          <a href="#tort" class="nav-link">Tortul</a>
-          <a href="#album" class="nav-link">Album</a>
+          <a href="#aniversare" class="nav-link">Aniversare</a>
+          <a href="#albume" class="nav-link">Albume</a>
+          <a href="#tort" class="nav-link">Tort</a>
           <a href="#urari" class="nav-link">Urări <span class="nav-badge" id="navWishCount">0</span></a>
         </div>
 
         <div class="nav-actions">
           <button type="button" class="icon-pill" id="musicBtn" aria-pressed="false" aria-label="Redă sau oprește melodia aniversară">
-            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 18V5l12-2v13"/>
               <circle cx="6" cy="18" r="3"/>
               <circle cx="18" cy="16" r="3"/>
             </svg>
             <span class="icon-pill-text">Melodie</span>
           </button>
-          <button type="button" class="icon-pill icon-pill--accent" id="confettiBtn" aria-label="Aruncă confetti de sărbătoare">
-            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button type="button" class="icon-pill icon-pill--accent" id="fireworksBtn" aria-label="Lansează artificii și confetti">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/>
               <path d="M19 16l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/>
             </svg>
-            <span class="icon-pill-text">Confetti</span>
+            <span class="icon-pill-text">Artificii</span>
           </button>
         </div>
       </nav>
     </header>
 
-    <div class="bunting" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <div class="editorial-ribbon" aria-hidden="true">
+      <span>◆</span>
+      <span>Ediție Aniversară</span>
+      <span>◆</span>
+      <span>22 Iulie 2023</span>
+      <span>◆</span>
+      <span>Spre <em id="ribbonNextAge">4</em> ani</span>
+      <span>◆</span>
     </div>
 
     <main>
@@ -1755,41 +91,38 @@ code {
         <div class="wrap">
           <div class="hero-grid">
 
-            <div class="hero-content">
+            <div class="hero-content reveal is-visible">
               <div class="corner-flourish corner-flourish--tl" aria-hidden="true"></div>
               <div class="corner-flourish corner-flourish--br" aria-hidden="true"></div>
 
               <div class="hero-pill">
-                <svg class="ui-icon ui-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="ui-icon ui-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="18" rx="3"/>
                   <path d="M16 2v4M8 2v4M3 10h18"/>
                 </svg>
-                <span>Născută pe 22 iulie 2023, ora 07:26</span>
+                <span>Născută pe 22 iulie 2023 • ora 07:26</span>
               </div>
 
               <h1 class="hero-title">
                 La mulți ani,<br>
-                <span class="hero-name">Kamelia!</span>
+                <span class="hero-name">Kamelia.</span>
               </h1>
-              <p class="hero-subtitle">Sărbătorim o prințesă specială, plină de zâmbete și lumină.</p>
+              <p class="hero-subtitle">Sărbătorim o prințesă specială, plină de zâmbete, grație și lumină.</p>
 
               <div class="celebration-panel">
                 <div class="age-medallion">
-                  <div class="age-circle" id="ageBadge">3</div>
+                  <div class="age-ring">
+                    <div class="age-circle" id="ageBadge">3</div>
+                  </div>
                   <p class="age-caption" id="ageCaption">are 3 ani</p>
                 </div>
 
                 <div class="celebration-divider" aria-hidden="true"></div>
 
                 <div class="timer-block">
-                  <!-- 1) Numărătoarea inversă până la ziua ei -->
                   <div id="countdownSection">
-                    <p class="timer-label">
-                      <svg class="ui-icon ui-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9"/>
-                        <path d="M12 7v5l3 2"/>
-                      </svg>
-                      <span>Timp rămas până la ziua ei</span>
+                    <p class="timer-label" id="nextBirthdayTitle">
+                      <span>Pregătim aniversarea de <strong id="nextAgeNum">4</strong> ani</span>
                     </p>
                     <div class="timer-grid" id="timer">
                       <div class="timer-tile"><div class="num" id="days">00</div><div class="unit">zile</div></div>
@@ -1797,9 +130,14 @@ code {
                       <div class="timer-tile"><div class="num" id="minutes">00</div><div class="unit">min</div></div>
                       <div class="timer-tile"><div class="num" id="seconds">00</div><div class="unit">sec</div></div>
                     </div>
+                    <div class="year-progress">
+                      <div class="year-progress-bar">
+                        <span class="year-progress-fill" id="yearProgressFill"></span>
+                      </div>
+                      <span class="year-progress-text" id="yearProgressText">Drumul spre 4 ani</span>
+                    </div>
                   </div>
 
-                  <!-- 2) Prima zi după aniversare: felicitare de la mama și tata -->
                   <div id="wishesSection" class="phase-message">
                     <p class="phase-title">La mulți ani, Kamelia!</p>
                     <p class="phase-text">
@@ -1808,7 +146,6 @@ code {
                     </p>
                   </div>
 
-                  <!-- 3) A doua zi după aniversare: mulțumire -->
                   <div id="thanksSection" class="phase-message">
                     <p class="phase-title">Mulțumim tuturor!</p>
                     <p class="phase-text">
@@ -1820,29 +157,33 @@ code {
               </div>
 
               <div class="hero-actions">
-                <a href="#tort" class="btn btn--primary">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
-                    <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/>
-                    <path d="M2 21h20"/>
-                    <path d="M12 11V7"/>
-                    <path d="M12 4a1.5 1.5 0 0 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+                <a href="#albume" class="btn btn--primary">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
                   </svg>
-                  <span>Pune-ți o dorință</span>
+                  <span>Explorează albumele</span>
                 </a>
                 <a href="#urari" class="btn btn--secondary">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="3" y="5" width="18" height="14" rx="2.5"/>
                     <path d="M3 7l9 6 9-6"/>
                   </svg>
                   <span>Lasă o felicitare</span>
                 </a>
+                <button type="button" class="btn btn--ghost" id="heroShareBtn" aria-label="Distribuie site-ul">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                    <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+                  </svg>
+                  <span>Distribuie</span>
+                </button>
               </div>
             </div>
 
-            <div class="hero-showcase">
+            <div class="hero-showcase reveal is-visible" id="heroTiltWrap">
               <div class="floating-chip floating-chip--top" id="heroAgeChip">
-                <svg class="ui-icon ui-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="ui-icon ui-icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18z"/>
                 </svg>
                 <span id="heroAgeText">3 ani</span>
@@ -1885,24 +226,24 @@ code {
         <span class="divider-line"></span>
       </div>
 
-      <!-- POVESTEA & MESAJUL FAMILIEI -->
-      <section class="section" id="poveste">
+      <!-- ANIVERSAREA URMĂTOARE & POVESTEA -->
+      <section class="section" id="aniversare">
         <div class="wrap">
-          <div class="section-header">
+          <div class="section-header reveal">
             <span class="section-kicker">
-              <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/>
               </svg>
-              <span>Cuvinte din suflet</span>
+              <span>Spre 22 Iulie <span id="nextYearBadge">2027</span></span>
             </span>
-            <h2 class="section-title">Un capitol magic din copilăria ei</h2>
-            <p class="section-subtitle">Fiecare zâmbet, fiecare pas și fiecare îmbrățișare ne umple casa de lumină.</p>
+            <h2 class="section-title">Pregătim următoarea aniversare</h2>
+            <p class="section-subtitle">O colecție de amintiri delicate, păstrate cu drag pentru anii care urmează.</p>
           </div>
 
-          <div class="story-card">
+          <div class="story-card reveal">
             <div class="story-top">
               <div class="story-crest" aria-hidden="true">
-                <img src="logo.svg" alt="" width="86" height="86">
+                <img src="logo.svg" alt="" width="88" height="88">
               </div>
               <div>
                 <blockquote class="story-quote">
@@ -1913,39 +254,42 @@ code {
             </div>
 
             <div class="milestones-grid">
-              <div class="milestone-card">
-                <div class="milestone-icon milestone-icon--pink" aria-hidden="true">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4"/>
-                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+              <div class="milestone-card reveal">
+                <div class="milestone-icon milestone-icon--rose" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
+                    <path d="M2 21h20"/><path d="M12 11V7"/>
+                    <path d="M12 4a1.5 1.5 0 0 1 0 3 1.5 1.5 0 0 1 0-3z"/>
                   </svg>
                 </div>
                 <div>
-                  <h3>22 Iulie 2023, 07:26</h3>
-                  <p>Dimineața în care lumea noastră a devenit mai luminoasă ca niciodată.</p>
+                  <h3>Aniversarea de <span id="milestoneNextAge">4</span> ani</h3>
+                  <p>Numărăm zilele până pe 22 iulie și adunăm mesaje prețioase de la toți cei dragi.</p>
                 </div>
               </div>
-              <div class="milestone-card">
-                <div class="milestone-icon milestone-icon--lavender" aria-hidden="true">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/>
-                    <path d="M6 17l.9 2.2L9 20l-2.1.8L6 23l-.9-2.2L3 20l2.1-.8L6 17z"/>
+              <div class="milestone-card reveal">
+                <div class="milestone-icon milestone-icon--gold" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
                   </svg>
                 </div>
                 <div>
-                  <h3>Joacă &amp; Curiozitate</h3>
-                  <p>Povești la ceai, plimbări printre flori și hohote molipsitoare de râs.</p>
+                  <h3>Albume pe capitole</h3>
+                  <p>Fiecare moment — de la sărbători la natură — este ordonat clar în galerii tematice.</p>
                 </div>
               </div>
-              <div class="milestone-card">
-                <div class="milestone-icon milestone-icon--sky" aria-hidden="true">
-                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <div class="milestone-card reveal">
+                <div class="milestone-icon milestone-icon--plum" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                   </svg>
                 </div>
                 <div>
-                  <h3>Iubire infinită</h3>
-                  <p>Fiecare mesaj din cartea de urări rămâne o amintire prețioasă pentru ea.</p>
+                  <h3>Urări &amp; Aprecieri</h3>
+                  <p>Prietenii pot aprecia fotografiile și lăsa felicitări confirmate cu grijă de familie.</p>
                 </div>
               </div>
             </div>
@@ -1959,103 +303,122 @@ code {
         <span class="divider-line"></span>
       </div>
 
-      <!-- TORTUL INTERACTIV & ANIMAȚIA -->
+      <!-- ALBUME FOTO MULTIPLE -->
+      <section class="section" id="albume">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <span class="section-kicker">
+              <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <span>Colecția foto</span>
+              <span class="kicker-dot" aria-hidden="true">•</span>
+              <span id="albumCountBadge">5 amintiri</span>
+            </span>
+            <h2 class="section-title">Albumele Kameliei</h2>
+            <p class="section-subtitle">Selectează un album pentru a descoperi momentele sau apasă pe orice fotografie pentru a o vedea mare.</p>
+          </div>
+
+          <div class="album-tabs reveal" id="albumTabs" role="tablist" aria-label="Filtrează albumele foto">
+            <button type="button" class="album-tab is-active" role="tab" aria-selected="true" data-album="all">Toate amintirile</button>
+          </div>
+
+          <div class="album-grid" id="albumGrid" aria-live="polite">
+            <p class="wishes-state">Se încarcă albumele foto...</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="botanical-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <img src="logo.svg" alt="" width="28" height="28">
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- TORTUL INTERACTIV & ATELIERUL DE SĂRBĂTOARE -->
       <section class="section" id="tort">
         <div class="wrap">
-          <div class="section-header">
+          <div class="section-header reveal">
             <span class="section-kicker">
-              <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
-                <path d="M2 21h20"/>
-                <path d="M12 11V7"/>
+                <path d="M2 21h20"/><path d="M12 11V7"/>
               </svg>
-              <span>Momentul dorințelor</span>
+              <span>Atelierul aniversar</span>
             </span>
-            <h2 class="section-title">Suflă în lumânare și sărbătorește</h2>
-            <p class="section-subtitle">Atinge tortul pentru a stinge lumânarea și a elibera o ploaie de confetti.</p>
+            <h2 class="section-title">Suflă în lumânare și aprinde artificiile</h2>
+            <p class="section-subtitle">Atinge tortul pentru a pune o dorință și a elibera un spectacol festiv de artificii aurii.</p>
           </div>
 
           <div class="studio-grid">
-            <article class="studio-card">
+            <article class="studio-card reveal">
               <div>
-                <h3>Tortul Kameliei</h3>
-                <p class="studio-desc">Un tort festiv cu trei etaje de bucurie — atinge lumânarea pentru a pune o dorință!</p>
+                <h3>Tortul Dorințelor</h3>
+                <p class="studio-desc">Un tort festiv cu trei etaje delicate — atinge lumânarea pentru a sărbători!</p>
               </div>
 
               <div class="cake-stage" id="cakeStage" role="button" tabindex="0" aria-pressed="false" aria-label="Tort aniversar interactiv. Apasă pentru a sufla sau reaprinde lumânarea.">
                 <svg viewBox="0 0 240 236" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <defs>
                     <radialGradient id="flameGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stop-color="#ffe58f" stop-opacity="0.95"/>
-                      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+                      <stop offset="0%" stop-color="#ffe8a3" stop-opacity="0.95"/>
+                      <stop offset="100%" stop-color="#f6c665" stop-opacity="0"/>
                     </radialGradient>
                     <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#fffdf0"/>
-                      <stop offset="45%" stop-color="#ffd166"/>
-                      <stop offset="100%" stop-color="#ff6b6b"/>
+                      <stop offset="0%" stop-color="#fffdf5"/>
+                      <stop offset="45%" stop-color="#f5c665"/>
+                      <stop offset="100%" stop-color="#e26a5a"/>
                     </linearGradient>
                     <linearGradient id="tierTop" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#ffadd4"/>
-                      <stop offset="100%" stop-color="#de4c87"/>
+                      <stop offset="0%" stop-color="#f7cad9"/><stop offset="100%" stop-color="#d27b9a"/>
                     </linearGradient>
                     <linearGradient id="tierMid" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#dfc9ff"/>
-                      <stop offset="100%" stop-color="#a880ec"/>
+                      <stop offset="0%" stop-color="#f8e9db"/><stop offset="100%" stop-color="#e3c8b2"/>
                     </linearGradient>
                     <linearGradient id="tierBot" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#a7e5fb"/>
-                      <stop offset="100%" stop-color="#65b8dd"/>
+                      <stop offset="0%" stop-color="#ebe3f5"/><stop offset="100%" stop-color="#cbb7e2"/>
                     </linearGradient>
                     <linearGradient id="standGold" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stop-color="#e5bc73"/>
-                      <stop offset="50%" stop-color="#f7dca4"/>
-                      <stop offset="100%" stop-color="#d49e52"/>
+                      <stop offset="0%" stop-color="#b88844"/><stop offset="50%" stop-color="#efd199"/><stop offset="100%" stop-color="#b88844"/>
                     </linearGradient>
                   </defs>
 
-                  <!-- Porcelain & Gold Cake Stand -->
                   <path d="M98 214 L142 214 L148 226 L92 226 Z" fill="url(#standGold)"/>
-                  <ellipse cx="120" cy="227" rx="46" ry="5" fill="#d49e52" opacity="0.45"/>
-                  <ellipse cx="120" cy="205" rx="98" ry="13" fill="#fffdf9" stroke="url(#standGold)" stroke-width="2.2"/>
-                  <ellipse cx="120" cy="202" rx="84" ry="8" fill="#ffeaf3"/>
+                  <ellipse cx="120" cy="227" rx="46" ry="5" fill="#b88844" opacity="0.35"/>
+                  <ellipse cx="120" cy="205" rx="98" ry="13" fill="#fffdf9" stroke="url(#standGold)" stroke-width="2"/>
+                  <ellipse cx="120" cy="202" rx="84" ry="8" fill="#faeff2"/>
 
-                  <!-- Bottom Tier -->
                   <rect x="44" y="146" width="152" height="52" rx="16" fill="url(#tierBot)"/>
                   <path d="M44 155 Q58 171 72 155 Q86 171 100 155 Q114 171 128 155 Q142 171 156 155 Q170 171 184 155 Q192 163 196 155 L196 146 Q196 138 184 138 L56 138 Q44 138 44 146 Z" fill="#fffdf9"/>
-                  <circle cx="72" cy="179" r="3.5" fill="#fff" opacity="0.88"/>
-                  <circle cx="102" cy="184" r="3.5" fill="#ffe28a"/>
-                  <circle cx="136" cy="178" r="3.5" fill="#ff9ac9"/>
-                  <circle cx="168" cy="183" r="3.5" fill="#fff" opacity="0.88"/>
+                  <circle cx="72" cy="179" r="3" fill="#fff" opacity="0.9"/>
+                  <circle cx="102" cy="184" r="3" fill="#efd199"/>
+                  <circle cx="136" cy="178" r="3" fill="#e6a6bc"/>
+                  <circle cx="168" cy="183" r="3" fill="#fff" opacity="0.9"/>
 
-                  <!-- Middle Tier -->
                   <rect x="62" y="100" width="116" height="44" rx="14" fill="url(#tierMid)"/>
                   <path d="M62 108 Q75 122 88 108 Q101 122 114 108 Q127 122 140 108 Q153 122 166 108 Q173 116 178 108 L178 100 Q178 94 168 94 L72 94 Q62 94 62 100 Z" fill="#fffdf9"/>
-                  <circle cx="88" cy="128" r="3.5" fill="#ffe28a"/>
-                  <circle cx="120" cy="130" r="4" fill="#fff" opacity="0.92"/>
-                  <circle cx="152" cy="127" r="3.5" fill="#ff9ac9"/>
+                  <circle cx="88" cy="128" r="3" fill="#efd199"/>
+                  <circle cx="120" cy="130" r="3.5" fill="#fff" opacity="0.95"/>
+                  <circle cx="152" cy="127" r="3" fill="#e6a6bc"/>
 
-                  <!-- Top Tier -->
                   <rect x="80" y="60" width="80" height="38" rx="12" fill="url(#tierTop)"/>
                   <path d="M80 68 Q92 80 104 68 Q116 80 128 68 Q140 80 152 68 L160 68 L160 60 Q160 54 150 54 L90 54 Q80 54 80 60 Z" fill="#fffdf9"/>
 
-                  <!-- Age Medallion on Top Tier -->
-                  <circle cx="120" cy="81" r="11" fill="#fffdf9" stroke="#f2c4d6" stroke-width="1"/>
-                  <text id="cakeAgeText" x="120" y="86" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#d9447a">3</text>
+                  <circle cx="120" cy="81" r="11" fill="#fffdf9" stroke="#e4c191" stroke-width="1.2"/>
+                  <text id="cakeAgeText" x="120" y="86" text-anchor="middle" font-family="Fraunces, serif" font-size="14" font-weight="600" fill="#a8325a">3</text>
 
-                  <!-- Candle -->
-                  <rect x="115" y="32" width="10" height="24" rx="4" fill="#ffe28a" stroke="#e2a03c" stroke-width="1.4"/>
-                  <path d="M115 39 L125 35 M115 46 L125 42 M115 52 L125 49" stroke="#e2a03c" stroke-width="1.6" stroke-linecap="round"/>
-                  <line x1="120" y1="28" x2="120" y2="32" stroke="#5b3a66" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="115" y="32" width="10" height="24" rx="4" fill="#f7e3b5" stroke="#c89b54" stroke-width="1.3"/>
+                  <path d="M115 39 L125 35 M115 46 L125 42 M115 52 L125 49" stroke="#c89b54" stroke-width="1.4" stroke-linecap="round"/>
+                  <line x1="120" y1="28" x2="120" y2="32" stroke="#47284c" stroke-width="2" stroke-linecap="round"/>
 
-                  <!-- Glow & Flame -->
                   <circle class="svg-flame-glow" cx="120" cy="19" r="22" fill="url(#flameGlow)"/>
                   <path class="svg-flame" d="M120 5 C127 14 128 22 120 27 C112 22 113 14 120 5 Z" fill="url(#flameGrad)"/>
 
-                  <!-- Smoke when blown out -->
                   <g class="smoke-group">
-                    <circle cx="120" cy="22" r="5" fill="#d9cee2"/>
-                    <circle cx="114" cy="12" r="4" fill="#e5dced"/>
-                    <circle cx="125" cy="5" r="3.5" fill="#eee8f4"/>
+                    <circle cx="120" cy="22" r="5" fill="#dcd3e3"/>
+                    <circle cx="114" cy="12" r="4" fill="#e6dfec"/>
+                    <circle cx="125" cy="5" r="3.5" fill="#efeaf3"/>
                   </g>
                 </svg>
               </div>
@@ -2064,23 +427,20 @@ code {
               <button type="button" class="btn btn--primary" id="cakeBtn">🕯️ Suflă în lumânare</button>
             </article>
 
-            <article class="studio-card">
+            <article class="studio-card reveal">
               <div>
-                <h3>Animație aniversară</h3>
-                <p class="studio-desc">Un strop de veselie continuă pentru mica noastră sărbătorită!</p>
+                <h3>Ilustrație &amp; Spectacol</h3>
+                <p class="studio-desc">Un moment de poveste cu petale, artificii aurii și muzică de cutiuță muzicală.</p>
               </div>
 
-              <div class="gif-frame">
-                <img loading="lazy"
-                     src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNmp3NG00NWlmNWFiaDA5OTBqZmwwYWIzMTZ6OHd4cGtkcjNxaWxqeiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/VyB31XTqZNJhFRZNyl/giphy.gif"
-                     alt="Tort aniversar animat cu artificii">
+              <div class="atelier-art-frame">
+                <img src="assets/birthday-atelier.jpg" alt="Ilustrație editorială cu tort aniversar în coroană de camelii" loading="lazy">
               </div>
 
-              <div class="emoji-ribbon" aria-hidden="true">
-                <span>🎀</span><span>🧁</span><span>🎠</span><span>🦄</span><span>🎁</span>
+              <div class="studio-actions-row">
+                <button type="button" class="btn btn--secondary" id="studioConfettiBtn">✨ Confetti</button>
+                <button type="button" class="btn btn--primary" id="studioFireworksBtn">🎆 Artificii</button>
               </div>
-
-              <button type="button" class="btn btn--secondary" id="studioConfettiBtn">✨ Aruncă confetti</button>
             </article>
           </div>
         </div>
@@ -2092,54 +452,33 @@ code {
         <span class="divider-line"></span>
       </div>
 
-      <!-- ALBUM FOTO DINAMIC -->
-      <section class="section" id="album">
-        <div class="wrap">
-          <div class="section-header">
-            <span class="section-kicker">
-              <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                <circle cx="12" cy="13" r="4"/>
-              </svg>
-              <span>Momente de neuitat</span>
-              <span class="kicker-dot" aria-hidden="true">•</span>
-              <span id="albumCountBadge">5 amintiri</span>
-            </span>
-            <h2 class="section-title">Albumul Kameliei</h2>
-            <p class="section-subtitle">Orice fotografie adăugată în folderul <code>images/</code> apare automat aici. Apasă pentru a o vedea mare.</p>
-          </div>
-
-          <div class="album-grid" id="albumGrid" aria-live="polite">
-            <p class="wishes-state">Se încarcă fotografiile...</p>
-          </div>
-        </div>
-      </section>
-
-      <div class="botanical-divider" aria-hidden="true">
-        <span class="divider-line"></span>
-        <img src="logo.svg" alt="" width="28" height="28">
-        <span class="divider-line"></span>
-      </div>
-
-      <!-- CARTEA DE URĂRI -->
+      <!-- CARTEA DE ONOARE / URĂRI -->
       <section class="section" id="urari">
         <div class="wrap">
-          <div class="section-header">
+          <div class="section-header reveal">
             <span class="section-kicker">
-              <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2.5"/>
                 <path d="M3 7l9 6 9-6"/>
               </svg>
-              <span>Cartea de amintiri</span>
+              <span>Cartea de Onoare</span>
             </span>
             <h2 class="section-title">Lasă o felicitare pentru Kamelia</h2>
-            <p class="section-subtitle">Gândurile tale frumoase rămân salvate pentru ca ea să le citească când va crește mare.</p>
+            <p class="section-subtitle">Gândurile tale frumoase rămân păstrate pentru ca ea să le recitească peste ani.</p>
           </div>
 
           <div class="guestbook-layout">
-            <div class="composer-card">
+            <div class="composer-card reveal">
               <h3>Scrie o urare din inimă</h3>
-              <p class="composer-sub">O vorbă bună, un zâmbet sau o binecuvântare pentru prințesa noastră.</p>
+              <p class="composer-sub">O vorbă bună, o îmbrățișare sau o binecuvântare pentru mica noastră prințesă.</p>
+
+              <div class="moderation-pill">
+                <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>Urările noi apar public după confirmarea familiei</span>
+              </div>
 
               <form id="wishForm" novalidate>
                 <div class="field">
@@ -2172,14 +511,59 @@ code {
               </form>
             </div>
 
-            <div class="wishes-panel">
+            <div class="wishes-panel reveal">
               <div class="wishes-header">
-                <h3>Urări primite</h3>
+                <h3>Urări confirmate</h3>
                 <span class="wishes-count" id="wishCountBadge">Se încarcă...</span>
               </div>
               <div id="comments" class="wishes-list" aria-live="polite">
                 <p class="wishes-state">Se încarcă felicitările...</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DISTRIBUIRE & POPULARITATE -->
+      <section class="section" id="distribuie">
+        <div class="wrap">
+          <div class="share-card reveal">
+            <div class="share-info">
+              <span class="section-kicker">Împărtășește bucuria</span>
+              <h2>Invită familia și prietenii să lase o urare</h2>
+              <p>Distribuie pagina Kameliei pe WhatsApp, Viber sau Facebook ca să adunăm cât mai multe amintiri și felicitări până la ziua ei.</p>
+              <div class="popularity-stats">
+                <div class="stat-pill"><strong id="statPhotos">5</strong><span>Amintiri în albume</span></div>
+                <div class="stat-pill"><strong id="statWishes">7</strong><span>Urări confirmate</span></div>
+                <div class="stat-pill"><strong id="statLikes">0</strong><span>Inimioare primite</span></div>
+              </div>
+            </div>
+            <div class="share-buttons">
+              <a class="share-btn share-btn--wa" id="shareWa" target="_blank" rel="noopener">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+              <a class="share-btn share-btn--viber" id="shareViber" target="_blank" rel="noopener">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Viber</span>
+              </a>
+              <a class="share-btn share-btn--fb" id="shareFb" target="_blank" rel="noopener">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+                <span>Facebook</span>
+              </a>
+              <button type="button" class="share-btn share-btn--copy" id="copyLinkBtn">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+                <span>Copiază linkul</span>
+              </button>
             </div>
           </div>
         </div>
@@ -2193,7 +577,10 @@ code {
           <img src="logo.svg" alt="" width="34" height="34">
           <p>Făcut cu dragoste pentru <strong>Kamelia</strong> • Est. 22 Iulie 2023</p>
         </div>
-        <a href="#acasa" class="back-top">↑ Înapoi sus</a>
+        <div class="footer-links">
+          <a href="/admin.html" class="admin-link">Moderare</a>
+          <a href="#acasa" class="back-top">↑ Înapoi sus</a>
+        </div>
       </div>
     </footer>
 
@@ -2202,29 +589,28 @@ code {
   <!-- Mobile Quick Dock -->
   <nav class="mobile-dock" aria-label="Navigare rapidă mobil">
     <a href="#acasa" class="dock-link is-active">
-      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1v-9.5z"/>
       </svg>
       <span>Acasă</span>
     </a>
+    <a href="#albume" class="dock-link">
+      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+      <span>Albume</span>
+    </a>
     <a href="#tort" class="dock-link">
-      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
-        <path d="M2 21h20"/>
-        <path d="M12 11V7"/>
+        <path d="M2 21h20"/><path d="M12 11V7"/>
         <path d="M12 4a1.5 1.5 0 0 1 0 3 1.5 1.5 0 0 1 0-3z"/>
       </svg>
       <span>Tort</span>
     </a>
-    <a href="#album" class="dock-link">
-      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-        <circle cx="12" cy="13" r="4"/>
-      </svg>
-      <span>Album</span>
-    </a>
     <a href="#urari" class="dock-link">
-      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
       </svg>
       <span>Urări</span>
@@ -2238,805 +624,21 @@ code {
     <div class="modal-stage">
       <img id="modalImage" alt="Fotografie mărită din albumul Kameliei">
       <div class="modal-bar">
-        <span id="modalCaption">Albumul Kameliei</span>
-        <span class="modal-counter" id="modalCounter">1 / 5</span>
+        <div>
+          <span class="modal-album-tag" id="modalAlbumTag">Album</span>
+          <span id="modalCaption">Albumul Kameliei</span>
+        </div>
+        <div class="modal-bar-actions">
+          <button type="button" class="modal-heart-btn" id="modalHeartBtn" aria-label="Apreciază fotografia">
+            ♥ <span id="modalHeartCount">0</span>
+          </button>
+          <span class="modal-counter" id="modalCounter">1 / 5</span>
+        </div>
       </div>
     </div>
     <button type="button" class="modal-btn modal-next" id="nextPhoto" aria-label="Fotografia următoare">&#8250;</button>
   </div>
 
-  <script>
-(() => {
-  'use strict';
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ---------- Ambient Balloons ----------
-  const ambientBg = document.getElementById('ambientBg');
-  if (ambientBg && !prefersReducedMotion) {
-    const balloonColors = ['#ff9bc9', '#ffd77a', '#c9a8f5', '#9fdcf0', '#f7b2ce'];
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 6; i++) {
-      const b = document.createElement('div');
-      b.className = 'ambient-balloon';
-      b.style.left = `${8 + i * 16 + Math.random() * 6}%`;
-      b.style.background = balloonColors[i % balloonColors.length];
-      b.style.animationDuration = `${16 + Math.random() * 8}s`;
-      b.style.animationDelay = `${i * 2.1}s`;
-      frag.appendChild(b);
-    }
-    ambientBg.appendChild(frag);
-  }
-
-  // ---------- High-DPI Canvas Confetti Engine ----------
-  const confettiCanvas = document.getElementById('confettiCanvas');
-  const ctx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
-  let particles = [];
-  let animFrameId = null;
-
-  function resizeCanvas() {
-    if (!confettiCanvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    confettiCanvas.width = window.innerWidth * dpr;
-    confettiCanvas.height = window.innerHeight * dpr;
-    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  resizeCanvas();
-  window.addEventListener('resize', resizeCanvas);
-
-  function launchConfetti(originX = window.innerWidth / 2, originY = window.innerHeight * 0.35, count = 85) {
-    if (!ctx || prefersReducedMotion) return;
-    const palette = ['#ef6ca3', '#f5b63b', '#b48ef4', '#6bc0e5', '#6cd4a6', '#ff9ebb'];
-
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 3 + Math.random() * 8;
-      particles.push({
-        x: originX,
-        y: originY,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 4.5,
-        w: 6 + Math.random() * 5,
-        h: 4 + Math.random() * 4,
-        color: palette[Math.floor(Math.random() * palette.length)],
-        rotation: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.22,
-        gravity: 0.22,
-        drag: 0.985,
-        life: 1
-      });
-    }
-
-    if (!animFrameId) {
-      animFrameId = requestAnimationFrame(tickConfetti);
-    }
-  }
-
-  function tickConfetti() {
-    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-    particles = particles.filter((p) => {
-      p.vx *= p.drag;
-      p.vy = p.vy * p.drag + p.gravity;
-      p.x += p.vx;
-      p.y += p.vy;
-      p.rotation += p.vr;
-      p.life -= 0.008;
-
-      if (p.y > window.innerHeight + 30 || p.life <= 0) return false;
-
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rotation);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.restore();
-      return true;
-    });
-
-    if (particles.length > 0) {
-      animFrameId = requestAnimationFrame(tickConfetti);
-    } else {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      animFrameId = null;
-    }
-  }
-
-  document.getElementById('confettiBtn')?.addEventListener('click', (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    launchConfetti(r.left + r.width / 2, r.bottom + 12, 95);
-  });
-
-  document.getElementById('studioConfettiBtn')?.addEventListener('click', (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    launchConfetti(r.left + r.width / 2, r.top, 110);
-  });
-
-  // ---------- Soft Music Box Melody (Web Audio API) ----------
-  let audioCtx = null;
-  let melodyTimer = null;
-  let isPlaying = false;
-  const musicBtn = document.getElementById('musicBtn');
-
-  const melody = [
-    [261.63, 0.7], [261.63, 0.3], [293.66, 1.0], [261.63, 1.0], [349.23, 1.0], [329.63, 2.0],
-    [261.63, 0.7], [261.63, 0.3], [293.66, 1.0], [261.63, 1.0], [392.00, 1.0], [349.23, 2.0],
-    [261.63, 0.7], [261.63, 0.3], [523.25, 1.0], [440.00, 1.0], [349.23, 1.0], [329.63, 1.0], [293.66, 1.6],
-    [466.16, 0.7], [466.16, 0.3], [440.00, 1.0], [349.23, 1.0], [392.00, 1.0], [349.23, 2.2]
-  ];
-
-  function playNote(freq, startTime, dur) {
-    if (!audioCtx) return;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq * 2, startTime);
-    gain.gain.setValueAtTime(0.0001, startTime);
-    gain.gain.exponentialRampToValueAtTime(0.06, startTime + 0.025);
-    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur * 0.9);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(startTime);
-    osc.stop(startTime + dur);
-  }
-
-  function scheduleMelody() {
-    if (!isPlaying || !audioCtx) return;
-    let offset = audioCtx.currentTime + 0.08;
-    const beatSec = 0.42;
-    melody.forEach(([freq, beats]) => {
-      const d = beats * beatSec;
-      playNote(freq, offset, d);
-      offset += d;
-    });
-    const totalMs = melody.reduce((acc, [, b]) => acc + b * beatSec * 1000, 0);
-    melodyTimer = setTimeout(scheduleMelody, totalMs + 800);
-  }
-
-  function updateMusicButton() {
-    if (!musicBtn) return;
-    musicBtn.classList.toggle('is-playing', isPlaying);
-    musicBtn.setAttribute('aria-pressed', String(isPlaying));
-    const textSpan = musicBtn.querySelector('.icon-pill-text');
-    if (textSpan) {
-      textSpan.textContent = isPlaying ? 'Oprește' : 'Melodie';
-    }
-  }
-
-  musicBtn?.addEventListener('click', async () => {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-
-    if (!isPlaying) {
-      if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === 'suspended') await audioCtx.resume();
-      isPlaying = true;
-      updateMusicButton();
-      scheduleMelody();
-    } else {
-      isPlaying = false;
-      clearTimeout(melodyTimer);
-      updateMusicButton();
-    }
-  });
-
-  // ---------- Birthday Age & Countdown Cycle ----------
-  const BIRTH_YEAR = 2023;
-  const BIRTH_MONTH = 7;
-  const BIRTH_DAY = 22;
-  const BIRTH_HOUR = 7;
-  const BIRTH_MINUTE = 26;
-  const DAY_MS = 24 * 60 * 60 * 1000;
-
-  function anniversary(year) {
-    return new Date(year, BIRTH_MONTH - 1, BIRTH_DAY, BIRTH_HOUR, BIRTH_MINUTE, 0);
-  }
-
-  function getPhaseInfo(now) {
-    const year = now.getFullYear();
-    const candidates = [anniversary(year - 1), anniversary(year), anniversary(year + 1)];
-
-    for (const a of candidates) {
-      const diff = now.getTime() - a.getTime();
-      if (diff >= 0 && diff < DAY_MS) return { phase: 'wishes', anniversary: a };
-      if (diff >= DAY_MS && diff < 2 * DAY_MS) return { phase: 'thanks', anniversary: a };
-    }
-
-    const upcoming = candidates.find((a) => a.getTime() > now.getTime()) || anniversary(year + 2);
-    return { phase: 'countdown', anniversary: upcoming };
-  }
-
-  function calculateAge(now) {
-    const birth = new Date(BIRTH_YEAR, BIRTH_MONTH - 1, BIRTH_DAY);
-    let years = now.getFullYear() - birth.getFullYear();
-    let months = now.getMonth() - birth.getMonth();
-    const days = now.getDate() - birth.getDate();
-
-    if (days < 0) months -= 1;
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
-    if (years < 0) years = 0;
-
-    return { years, months };
-  }
-
-  function formatAge(years, months) {
-    const yearStr = years === 1 ? '1 an' : `${years} ani`;
-    if (months <= 0) return `are ${yearStr}`;
-    const monthStr = months === 1 ? 'o lună' : `${months} luni`;
-    return `are ${yearStr} și ${monthStr}`;
-  }
-
-  const pad = (n) => String(n).padStart(2, '0');
-  const ageBadge = document.getElementById('ageBadge');
-  const ageCaption = document.getElementById('ageCaption');
-  const heroAgeText = document.getElementById('heroAgeText');
-  const cakeAgeText = document.getElementById('cakeAgeText');
-  const countdownSection = document.getElementById('countdownSection');
-  const wishesSection = document.getElementById('wishesSection');
-  const thanksSection = document.getElementById('thanksSection');
-
-  function renderPhase() {
-    const now = new Date();
-    const info = getPhaseInfo(now);
-    const age = calculateAge(now);
-
-    if (ageBadge) ageBadge.textContent = age.years;
-    if (ageCaption) ageCaption.textContent = formatAge(age.years, age.months);
-    if (heroAgeText) heroAgeText.textContent = age.years === 1 ? '1 an' : `${age.years} ani`;
-    if (cakeAgeText) cakeAgeText.textContent = age.years;
-
-    if (countdownSection) countdownSection.style.display = info.phase === 'countdown' ? 'block' : 'none';
-    if (wishesSection) wishesSection.style.display = info.phase === 'wishes' ? 'block' : 'none';
-    if (thanksSection) thanksSection.style.display = info.phase === 'thanks' ? 'block' : 'none';
-
-    if (info.phase === 'countdown') {
-      const diff = Math.max(0, info.anniversary.getTime() - now.getTime());
-      const daysEl = document.getElementById('days');
-      const hoursEl = document.getElementById('hours');
-      const minutesEl = document.getElementById('minutes');
-      const secondsEl = document.getElementById('seconds');
-
-      if (daysEl) daysEl.textContent = pad(Math.floor(diff / 86400000));
-      if (hoursEl) hoursEl.textContent = pad(Math.floor(diff / 3600000) % 24);
-      if (minutesEl) minutesEl.textContent = pad(Math.floor(diff / 60000) % 60);
-      if (secondsEl) secondsEl.textContent = pad(Math.floor(diff / 1000) % 60);
-    }
-  }
-
-  renderPhase();
-  setInterval(renderPhase, 1000);
-
-  // ---------- Interactive Birthday Cake Candle ----------
-  const cakeStage = document.getElementById('cakeStage');
-  const cakeBtn = document.getElementById('cakeBtn');
-  const cakeStatus = document.getElementById('cakeStatus');
-  let candleBlown = false;
-
-  function toggleCandle() {
-    if (!cakeStage) return;
-    candleBlown = !candleBlown;
-    cakeStage.classList.toggle('is-blown', candleBlown);
-    cakeStage.setAttribute('aria-pressed', String(candleBlown));
-
-    if (candleBlown) {
-      if (cakeStatus) cakeStatus.textContent = 'Dorința a fost pusă! ✨ La mulți ani, Kamelia!';
-      if (cakeBtn) cakeBtn.textContent = '🔥 Reaprinde lumânarea';
-      const rect = cakeStage.getBoundingClientRect();
-      launchConfetti(rect.left + rect.width / 2, rect.top + 36, 95);
-    } else {
-      if (cakeStatus) cakeStatus.textContent = 'Atinge tortul sau butonul și pune-ți o dorință!';
-      if (cakeBtn) cakeBtn.textContent = '🕯️ Suflă în lumânare';
-    }
-  }
-
-  cakeStage?.addEventListener('click', toggleCandle);
-  cakeStage?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      toggleCandle();
-    }
-  });
-  cakeBtn?.addEventListener('click', toggleCandle);
-
-  // ---------- Utilities ----------
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
-  }
-
-  // ---------- Dynamic Auto-Loading Photo Album & Fullscreen Lightbox ----------
-  const FALLBACK_PHOTOS = [
-    { src: 'images/kamelia-02.jpg', caption: 'Magia sărbătorilor de iarnă', alt: 'Kamelia lângă bradul de Crăciun cu luminițe aurii', position: 'center 16%', orientation: 'portrait' },
-    { src: 'images/kamelia-03.jpg', caption: 'Primul tortuleț de poveste', alt: 'Kamelia cu un tortuleț alb de studio', position: 'center 24%', orientation: 'landscape' },
-    { src: 'images/kamelia-04.jpg', caption: 'Zâmbet de vară', alt: 'Portret cu Kamelia purtând bentiță roșie cu fundă', position: 'center 20%', orientation: 'portrait' },
-    { src: 'images/kamelia-01.jpg', caption: 'La ceai cu prietenii', alt: 'Kamelia jucându-se cu ceșcuțe de ceai', position: 'center 15%', orientation: 'portrait' },
-    { src: 'images/kamelia-05.jpg', caption: 'Printre flori de lavandă', alt: 'Kamelia râzând într-o căruță de lemn lângă un câmp de lavandă', position: 'center 14%', orientation: 'portrait' }
-  ];
-
-  const albumGrid = document.getElementById('albumGrid');
-  const albumCountBadge = document.getElementById('albumCountBadge');
-  const heroPolaroid = document.getElementById('heroPolaroid');
-  const modal = document.getElementById('photoModal');
-  const modalImage = document.getElementById('modalImage');
-  const modalCaption = document.getElementById('modalCaption');
-  const modalCounter = document.getElementById('modalCounter');
-  const closePhotoBtn = document.getElementById('closePhoto');
-  const prevPhotoBtn = document.getElementById('prevPhoto');
-  const nextPhotoBtn = document.getElementById('nextPhoto');
-
-  let galleryPhotos = [];
-  let currentPhotoIdx = 0;
-  let lastTriggerEl = null;
-
-  // Hole-free editorial row packer for ANY photo count N on a 6-col desktop grid
-  function computeDesktopRowClasses(count) {
-    const classes = [];
-    let rem = count;
-    while (rem > 0) {
-      if (rem === 1) {
-        classes.push('album-card--full');
-        rem -= 1;
-      } else if (rem === 2 || rem === 4 || rem === 5 || rem === 7 || rem === 8) {
-        classes.push('album-card--wide', 'album-card--wide');
-        rem -= 2;
-      } else {
-        classes.push('album-card--std', 'album-card--std', 'album-card--std');
-        rem -= 3;
-      }
-    }
-    return classes;
-  }
-
-  function showPhotoAt(index) {
-    if (!galleryPhotos.length || !modalImage) return;
-    currentPhotoIdx = (index + galleryPhotos.length) % galleryPhotos.length;
-    const item = galleryPhotos[currentPhotoIdx];
-    modalImage.src = item.src;
-    modalImage.alt = item.alt || item.caption || 'Kamelia';
-    if (modalCaption) modalCaption.textContent = item.caption || 'Albumul Kameliei';
-    if (modalCounter) modalCounter.textContent = `${currentPhotoIdx + 1} / ${galleryPhotos.length}`;
-  }
-
-  function openModalBySrc(src, triggerEl) {
-    const foundIdx = galleryPhotos.findIndex((p) => p.src === src);
-    lastTriggerEl = triggerEl || document.activeElement;
-    showPhotoAt(foundIdx >= 0 ? foundIdx : 0);
-    modal?.classList.add('is-open');
-    modal?.setAttribute('aria-hidden', 'false');
-    document.documentElement.style.overflow = 'hidden';
-    closePhotoBtn?.focus();
-  }
-
-  function closeModal() {
-    if (!modal?.classList.contains('is-open')) return;
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.documentElement.style.overflow = '';
-    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-      lastTriggerEl.focus();
-    }
-  }
-
-  closePhotoBtn?.addEventListener('click', closeModal);
-  prevPhotoBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    showPhotoAt(currentPhotoIdx - 1);
-  });
-  nextPhotoBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    showPhotoAt(currentPhotoIdx + 1);
-  });
-
-  modal?.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (!modal?.classList.contains('is-open')) return;
-    if (e.key === 'Escape') closeModal();
-    if (e.key === 'ArrowLeft') showPhotoAt(currentPhotoIdx - 1);
-    if (e.key === 'ArrowRight') showPhotoAt(currentPhotoIdx + 1);
-  });
-
-  let touchStartX = 0;
-  modal?.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0]?.screenX || 0;
-  }, { passive: true });
-  modal?.addEventListener('touchend', (e) => {
-    const dx = (e.changedTouches[0]?.screenX || 0) - touchStartX;
-    if (Math.abs(dx) > 45) {
-      showPhotoAt(dx > 0 ? currentPhotoIdx - 1 : currentPhotoIdx + 1);
-    }
-  }, { passive: true });
-
-  heroPolaroid?.addEventListener('click', () => {
-    openModalBySrc(heroPolaroid.getAttribute('data-gallery-src'), heroPolaroid);
-  });
-  heroPolaroid?.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      openModalBySrc(heroPolaroid.getAttribute('data-gallery-src'), heroPolaroid);
-    }
-  });
-
-  function renderAlbum(photos) {
-    galleryPhotos = photos;
-
-    if (albumCountBadge) {
-      albumCountBadge.textContent = photos.length === 1 ? '1 amintire' : `${photos.length} amintiri`;
-    }
-
-    if (!albumGrid) return;
-
-    if (!photos.length) {
-      albumGrid.innerHTML = '<p class="wishes-state">Adaugă fotografii în folderul <code>images/</code> pentru a le vedea aici.</p>';
-      return;
-    }
-
-    // Update hero polaroid if the first photo differs
-    if (heroPolaroid && photos[0]) {
-      heroPolaroid.setAttribute('data-gallery-src', photos[0].src);
-      heroPolaroid.setAttribute('data-gallery-caption', photos[0].caption || 'Kamelia');
-      const heroMainImg = document.getElementById('heroMainImg');
-      if (heroMainImg) {
-        heroMainImg.src = photos[0].src;
-        heroMainImg.alt = photos[0].alt || photos[0].caption || 'Kamelia';
-      }
-    }
-
-    const rowClasses = computeDesktopRowClasses(photos.length);
-    const needsTabletSpan2 = photos.length % 2 === 1;
-
-    albumGrid.innerHTML = photos
-      .map((photo, idx) => {
-        const cls = [
-          'album-card',
-          rowClasses[idx] || 'album-card--std',
-          photo.orientation === 'landscape' ? 'is-landscape' : '',
-          needsTabletSpan2 && idx === photos.length - 1 ? 'album-card--tablet-span2' : ''
-        ]
-          .filter(Boolean)
-          .join(' ');
-
-        const pos = escapeHtml(photo.position || 'center 20%');
-        const src = escapeHtml(photo.src);
-        const cap = escapeHtml(photo.caption || 'Kamelia');
-        const alt = escapeHtml(photo.alt || photo.caption || 'Kamelia');
-
-        return `
-          <article class="${cls}"
-                   role="button"
-                   tabindex="0"
-                   data-gallery-src="${src}"
-                   aria-label="Deschide fotografia: ${cap}">
-            <div class="album-inner">
-              <img src="${src}" alt="${alt}" style="object-position: ${pos};" loading="lazy">
-              <div class="album-overlay">
-                <span class="album-caption">${cap}</span>
-                <span class="album-zoom" aria-hidden="true">
-                  <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="7"/>
-                    <path d="M21 21l-4.35-4.35"/>
-                  </svg>
-                </span>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join('');
-
-    albumGrid.querySelectorAll('.album-card').forEach((card) => {
-      const img = card.querySelector('img');
-      img?.addEventListener('load', () => {
-        if (img.naturalWidth > img.naturalHeight * 1.1) {
-          card.classList.add('is-landscape');
-        }
-      });
-
-      card.addEventListener('click', () => {
-        openModalBySrc(card.getAttribute('data-gallery-src'), card);
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openModalBySrc(card.getAttribute('data-gallery-src'), card);
-        }
-      });
-    });
-  }
-
-  function formatAutoCaption(filename) {
-    const base = filename.replace(/\.[^.]+$/, '');
-    const m = base.match(/^kamelia[-_ ]?0*(\d+)$/i);
-    if (m) return `Amintirea #${m[1]}`;
-    if (/^(img|pxl|dsc|photo|wa)[-_ ]?\d+/i.test(base)) return 'Moment prețios cu Kamelia';
-    const clean = base.replace(/[-_]+/g, ' ').trim().replace(/\s+/g, ' ');
-    return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : 'Kamelia';
-  }
-
-  async function loadPhotos() {
-    for (const endpoint of ['/api/photos', 'images/photos.json']) {
-      try {
-        const res = await fetch(endpoint, { headers: { Accept: 'application/json' } });
-        const ct = res.headers.get('content-type') || '';
-        if (!res.ok || !ct.includes('application/json')) continue;
-        const data = await res.json();
-        if (Array.isArray(data) && data.length) {
-          renderAlbum(data);
-          return;
-        }
-      } catch {
-        // Try next source
-      }
-    }
-
-    // Direct GitHub folder discovery fallback when functions/api/photos.js is not deployed yet
-    try {
-      const ghRes = await fetch('https://api.github.com/repos/me0x860795/kamelia/contents/images', {
-        headers: { Accept: 'application/vnd.github+json' }
-      });
-      if (ghRes.ok) {
-        const files = await ghRes.json();
-        if (Array.isArray(files)) {
-          const extRe = /\.(jpe?g|png|webp|avif|gif)$/i;
-          const fileNames = files
-            .filter((f) => f && f.type === 'file' && extRe.test(f.name))
-            .map((f) => f.name)
-            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-
-          if (fileNames.length) {
-            const bySrc = new Map();
-            FALLBACK_PHOTOS.forEach((p) => {
-              const name = p.src.replace(/^images\//, '');
-              if (fileNames.includes(name)) bySrc.set(p.src, p);
-            });
-            fileNames.forEach((name) => {
-              const src = `images/${name}`;
-              if (!bySrc.has(src)) {
-                const cap = formatAutoCaption(name);
-                bySrc.set(src, {
-                  src,
-                  caption: cap,
-                  alt: `Kamelia — ${cap}`,
-                  position: 'center 20%',
-                  orientation: 'portrait'
-                });
-              }
-            });
-            const merged = Array.from(bySrc.values());
-            if (merged.length) {
-              renderAlbum(merged);
-              return;
-            }
-          }
-        }
-      }
-    } catch {
-      // Fall back to built-in photos
-    }
-
-    renderAlbum(FALLBACK_PHOTOS);
-  }
-
-  loadPhotos();
-
-  // ---------- Guestbook (/api/wishes) ----------
-  const wishForm = document.getElementById('wishForm');
-  const nameInput = document.getElementById('name');
-  const messageInput = document.getElementById('message');
-  const websiteInput = document.getElementById('website');
-  const sendBtn = document.getElementById('sendBtn');
-  const charCount = document.getElementById('charCount');
-  const formFeedback = document.getElementById('formFeedback');
-  const commentsContainer = document.getElementById('comments');
-  const wishCountBadge = document.getElementById('wishCountBadge');
-  const navWishCount = document.getElementById('navWishCount');
-
-  function updateCharCounter() {
-    if (!charCount || !messageInput) return;
-    charCount.textContent = `${messageInput.value.length} / 500`;
-  }
-
-  messageInput?.addEventListener('input', updateCharCounter);
-  updateCharCounter();
-
-  document.querySelectorAll('[data-sticker]').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      if (!messageInput) return;
-      const emoji = chip.getAttribute('data-sticker') || '';
-      const start = messageInput.selectionStart ?? messageInput.value.length;
-      const end = messageInput.selectionEnd ?? messageInput.value.length;
-      const nextVal = messageInput.value.slice(0, start) + emoji + messageInput.value.slice(end);
-      if (nextVal.length <= 500) {
-        messageInput.value = nextVal;
-        messageInput.focus();
-        const pos = start + emoji.length;
-        messageInput.setSelectionRange(pos, pos);
-        updateCharCounter();
-      }
-    });
-  });
-
-  function showFeedback(text, type) {
-    if (!formFeedback) return;
-    formFeedback.textContent = text;
-    formFeedback.className = `form-feedback is-visible form-feedback--${type}`;
-  }
-
-  function clearFeedback() {
-    if (!formFeedback) return;
-    formFeedback.textContent = '';
-    formFeedback.className = 'form-feedback';
-  }
-
-  function formatDate(value) {
-    const d = new Date(value);
-    if (Number.isNaN(d.getTime())) return escapeHtml(value || '');
-    return d.toLocaleString('ro-RO', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  }
-
-  const avatarGradients = [
-    'linear-gradient(135deg, #ef6ca3, #d53f77)',
-    'linear-gradient(135deg, #b48ef4, #8759e0)',
-    'linear-gradient(135deg, #6bc0e5, #4298c2)',
-    'linear-gradient(135deg, #f5b63b, #df8922)',
-    'linear-gradient(135deg, #6cd4a6, #35a8a3)'
-  ];
-
-  function getAvatarStyle(name) {
-    let hash = 0;
-    for (let i = 0; i < name.length; i++) {
-      hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
-    }
-    return avatarGradients[hash % avatarGradients.length];
-  }
-
-  function getInitial(name) {
-    const clean = (name || 'A').trim();
-    return clean ? clean.charAt(0).toUpperCase() : 'A';
-  }
-
-  function updateWishCounts(count) {
-    if (wishCountBadge) {
-      wishCountBadge.textContent = count === 1 ? '1 felicitare' : `${count} felicitări`;
-    }
-    if (navWishCount) {
-      navWishCount.textContent = String(count);
-    }
-  }
-
-  async function loadWishes() {
-    if (!commentsContainer) return;
-    try {
-      const res = await fetch('/api/wishes', { headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error('Failed to load wishes');
-      const data = await res.json();
-
-      const list = Array.isArray(data) ? data : [];
-      updateWishCounts(list.length);
-
-      if (!list.length) {
-        commentsContainer.innerHTML = '<p class="wishes-state">Fii primul care lasă o felicitare pentru Kamelia 💕</p>';
-        return;
-      }
-
-      commentsContainer.innerHTML = list
-        .map((item) => {
-          const author = (item.name || 'Anonim').trim() || 'Anonim';
-          return `
-            <article class="wish-item">
-              <div class="wish-avatar" style="background:${getAvatarStyle(author)}" aria-hidden="true">${escapeHtml(getInitial(author))}</div>
-              <div>
-                <div class="wish-meta">
-                  <strong class="wish-author">${escapeHtml(author)}</strong>
-                  <time class="wish-date">${formatDate(item.created_at)}</time>
-                </div>
-                <p class="wish-body">${escapeHtml(item.message)}</p>
-              </div>
-            </article>
-          `;
-        })
-        .join('');
-    } catch (err) {
-      commentsContainer.innerHTML = `
-        <div class="wishes-state">
-          <p>Felicitările nu au putut fi încărcate momentan.</p>
-          <button type="button" class="btn btn--secondary" style="margin-top:12px" id="retryWishesBtn">Încearcă din nou</button>
-        </div>
-      `;
-      document.getElementById('retryWishesBtn')?.addEventListener('click', loadWishes);
-    }
-  }
-
-  wishForm?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    clearFeedback();
-
-    const name = nameInput?.value.trim() || '';
-    const message = messageInput?.value.trim() || '';
-    const website = websiteInput?.value || '';
-
-    if (!message) {
-      showFeedback('Te rugăm să scrii o urare înainte de a trimite.', 'error');
-      messageInput?.focus();
-      return;
-    }
-
-    if (sendBtn) {
-      sendBtn.disabled = true;
-      sendBtn.textContent = 'Se trimite...';
-    }
-
-    try {
-      const res = await fetch('/api/wishes', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, message, website })
-      });
-
-      if (!res.ok) throw new Error('Request failed');
-
-      if (nameInput) nameInput.value = '';
-      if (messageInput) messageInput.value = '';
-      updateCharCounter();
-      showFeedback('Mulțumim din suflet! Felicitarea ta a fost adăugată. 💕', 'success');
-
-      const r = sendBtn?.getBoundingClientRect();
-      if (r) launchConfetti(r.left + r.width / 2, r.top, 80);
-
-      await loadWishes();
-    } catch (err) {
-      showFeedback('Nu am putut trimite felicitarea. Verifică conexiunea și încearcă din nou.', 'error');
-    } finally {
-      if (sendBtn) {
-        sendBtn.disabled = false;
-        sendBtn.textContent = 'Trimite felicitarea';
-      }
-    }
-  });
-
-  loadWishes();
-
-  // ---------- Active Nav Link Tracking ----------
-  const sections = ['acasa', 'poveste', 'tort', 'album', 'urari']
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
-  const allNavItems = Array.from(document.querySelectorAll('.nav-link, .dock-link'));
-
-  if ('IntersectionObserver' in window && sections.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute('id');
-          allNavItems.forEach((link) => {
-            const matches = link.getAttribute('href') === `#${id}`;
-            link.classList.toggle('is-active', matches);
-          });
-        });
-      },
-      { rootMargin: '-35% 0px -55% 0px' }
-    );
-    sections.forEach((sec) => observer.observe(sec));
-  }
-})();
-
-</script>
+  <script src="js/app.js"></script>
 </body>
 </html>

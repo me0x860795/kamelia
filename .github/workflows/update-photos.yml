@@ -1,0 +1,118 @@
+name: Update Multi-Album Photos Manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "images/**"
+      - "!images/photos.json"
+
+permissions:
+  contents: write
+
+jobs:
+  update-photos:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Rebuild images/photos.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const dir = "images";
+            const manifestPath = path.join(dir, "photos.json");
+            const extRe = /\.(jpe?g|png|webp|avif|gif)$/i;
+
+            let albums = [
+              { id: "sarbatori", title: "Sărbători & Iarnă" },
+              { id: "aniversari", title: "Aniversări & Tort" },
+              { id: "natura", title: "Copilărie & Natură" },
+              { id: "noi", title: "Momente noi" }
+            ];
+            let existingPhotos = [];
+
+            if (fs.existsSync(manifestPath)) {
+              try {
+                const parsed = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+                if (Array.isArray(parsed)) existingPhotos = parsed;
+                else if (parsed && typeof parsed === "object") {
+                  if (Array.isArray(parsed.albums)) albums = parsed.albums;
+                  if (Array.isArray(parsed.photos)) existingPhotos = parsed.photos;
+                }
+              } catch {}
+            }
+
+            const formatTitle = (s) => {
+              const c = s.replace(/[-_]+/g, " ").trim().replace(/\s+/g, " ");
+              return c ? c.charAt(0).toUpperCase() + c.slice(1) : "Amintiri";
+            };
+            const formatCaption = (filename) => {
+              const base = filename.replace(/\.[^.]+$/, "");
+              const m = base.match(/^kamelia[-_ ]?0*(\d+)$/i);
+              if (m) return `Amintirea #${m[1]}`;
+              if (/^(img|pxl|dsc|photo|wa)[-_ ]?\d+/i.test(base)) return "Moment prețios cu Kamelia";
+              return formatTitle(base);
+            };
+
+            const discovered = [];
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (entry.isFile() && extRe.test(entry.name)) {
+                discovered.push({ src: `images/${entry.name}`, album: "noi", name: entry.name });
+              } else if (entry.isDirectory()) {
+                const subPath = path.join(dir, entry.name);
+                const albumId = entry.name.toLowerCase();
+                if (!albums.some((a) => a.id === albumId)) {
+                  albums.push({ id: albumId, title: formatTitle(entry.name) });
+                }
+                for (const subEntry of fs.readdirSync(subPath, { withFileTypes: true })) {
+                  if (subEntry.isFile() && extRe.test(subEntry.name)) {
+                    discovered.push({ src: `images/${entry.name}/${subEntry.name}`, album: albumId, name: subEntry.name });
+                  }
+                }
+              }
+            }
+
+            discovered.sort((a, b) => a.src.localeCompare(b.src, undefined, { numeric: true }));
+            const discoveredSet = new Set(discovered.map((d) => d.src));
+
+            const nextPhotos = [];
+            const seen = new Set();
+
+            for (const item of existingPhotos) {
+              if (item?.src && discoveredSet.has(item.src) && !seen.has(item.src)) {
+                nextPhotos.push(item);
+                seen.add(item.src);
+              }
+            }
+
+            for (const d of discovered) {
+              if (!seen.has(d.src)) {
+                const cap = formatCaption(d.name);
+                nextPhotos.push({
+                  src: d.src,
+                  album: d.album,
+                  caption: cap,
+                  alt: `Kamelia — ${cap}`,
+                  position: "center 20%",
+                  orientation: "portrait"
+                });
+                seen.add(d.src);
+              }
+            }
+
+            fs.writeFileSync(manifestPath, JSON.stringify({ albums, photos: nextPhotos }, null, 2) + "\n");
+          '
+
+      - name: Commit updated manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add images/photos.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update multi-album photos manifest [skip ci]"
+            git push
+          fi
