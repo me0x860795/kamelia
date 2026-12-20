@@ -25,6 +25,7 @@
 <body>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
   <div class="atelier-backdrop" aria-hidden="true">
@@ -50,6 +51,7 @@
           <a href="#acasa" class="nav-link is-active">Acasă</a>
           <a href="#aniversare" class="nav-link">Aniversare</a>
           <a href="#albume" class="nav-link">Albume</a>
+          <a href="#video" class="nav-link">Video</a>
           <a href="#tort" class="nav-link">Tort</a>
           <a href="#urari" class="nav-link">Urări <span class="nav-badge" id="navWishCount">0</span></a>
         </div>
@@ -226,6 +228,64 @@
         <span class="divider-line"></span>
       </div>
 
+      <!-- SĂRBĂTORI DE IARNĂ & TIMER ANUL NOU -->
+      <section class="section winter-section" id="revelion">
+        <div class="wrap">
+          <div class="winter-card reveal" id="winterCard">
+            <div class="winter-header">
+              <span class="section-kicker winter-kicker">
+                <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+                </svg>
+                <span id="winterKickerText">Sărbători de Iarnă • Magie &amp; Zăpadă</span>
+              </span>
+              <button type="button" class="winter-preview-btn" id="previewNewYearBtn" aria-pressed="false">
+                Previzualizează 1 Ianuarie ✨
+              </button>
+            </div>
+
+            <!-- Mod 1: Până la 31 Decembrie — Numărătoare inversă spre Anul Nou -->
+            <div class="winter-grid" id="newYearCountdownBox">
+              <div class="winter-copy">
+                <h2 class="winter-title">Numărăm clipele până la <span class="winter-year" id="nyTargetYear">Anul Nou 2027</span></h2>
+                <p class="winter-text">În spiritul sărbătorilor de iarnă, Kamelia și familia vă doresc seri calde, zâmbete sub brad și un nou an plin de bucurii. La miezul nopții de 1 Ianuarie se vor aprinde artificiile și felicitarea specială!</p>
+                <div class="winter-actions">
+                  <button type="button" class="btn btn--primary" id="winterFireworksBtn">🎆 Aprinde artificiile</button>
+                </div>
+              </div>
+
+              <div class="ny-timer-box">
+                <p class="ny-timer-caption">Timp rămas până pe 1 Ianuarie <span id="nyTargetNum">2027</span>, ora 00:00</p>
+                <div class="timer-grid ny-timer-grid">
+                  <div class="timer-tile ny-tile"><div class="num" id="nyDays">00</div><div class="unit">zile</div></div>
+                  <div class="timer-tile ny-tile"><div class="num" id="nyHours">00</div><div class="unit">ore</div></div>
+                  <div class="timer-tile ny-tile"><div class="num" id="nyMinutes">00</div><div class="unit">min</div></div>
+                  <div class="timer-tile ny-tile"><div class="num" id="nySeconds">00</div><div class="unit">sec</div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mod 2: 1 Ianuarie — Felicitare de Anul Nou & Artificii automate -->
+            <div class="ny-greeting-box hidden" id="newYearGreetingBox">
+              <div class="ny-greeting-badge">🎆 1 Ianuarie • Un An Nou Fericit!</div>
+              <h2 class="ny-greeting-title">La mulți ani, <span id="nyCelebrateYear">2027</span>!</h2>
+              <p class="ny-greeting-text">
+                Kamelia și familia vă urează din toată inima un An Nou magic, plin de sănătate, lumină în casă, împliniri și clipe de poveste alături de cei dragi! ✨🥂
+              </p>
+              <div class="winter-actions" style="justify-content:center;">
+                <button type="button" class="btn btn--primary" id="nyCelebrateFireworksBtn">🎆 Lansează din nou artificiile</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="botanical-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <img src="logo.svg" alt="" width="28" height="28">
+        <span class="divider-line"></span>
+      </div>
+
       <!-- ANIVERSAREA URMĂTOARE & POVESTEA -->
       <section class="section" id="aniversare">
         <div class="wrap">
@@ -314,7 +374,7 @@
               </svg>
               <span>Colecția foto</span>
               <span class="kicker-dot" aria-hidden="true">•</span>
-              <span id="albumCountBadge">5 amintiri</span>
+              <span id="albumCountBadge">12 amintiri</span>
             </span>
             <h2 class="section-title">Albumele Kameliei</h2>
             <p class="section-subtitle">Selectează un album pentru a descoperi momentele sau apasă pe orice fotografie pentru a o vedea mare.</p>
@@ -326,6 +386,58 @@
 
           <div class="album-grid" id="albumGrid" aria-live="polite">
             <p class="wishes-state">Se încarcă albumele foto...</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="botanical-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <img src="logo.svg" alt="" width="28" height="28">
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- MOMENT VIDEO (FACEBOOK REEL) -->
+      <section class="section" id="video">
+        <div class="wrap">
+          <div class="section-header reveal">
+            <span class="section-kicker">
+              <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              <span>Amintire Video</span>
+            </span>
+            <h2 class="section-title">Kamelia în mișcare</h2>
+            <p class="section-subtitle">Un moment video drag surprins pe viu — îl poți urmări direct aici sau pe Facebook.</p>
+          </div>
+
+          <div class="video-showcase reveal">
+            <div class="video-frame-wrap">
+              <div class="video-frame-inner">
+                <iframe
+                  title="Video Kamelia pe Facebook Reel"
+                  src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F5447497128809735&show_text=false&width=360"
+                  scrolling="no"
+                  frameborder="0"
+                  allowfullscreen="true"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  loading="lazy"></iframe>
+              </div>
+            </div>
+
+            <div class="video-editorial">
+              <span class="video-label">Reel Special</span>
+              <h3>Zâmbete vii, de neuitat</h3>
+              <p>Unele momente sunt prea frumoase ca să rămână doar în fotografii. Apasă play în fereastra de alături sau deschide videoclipul direct în aplicația Facebook pe telefon sau PC.</p>
+              <div class="video-actions">
+                <a href="https://www.facebook.com/reel/5447497128809735" target="_blank" rel="noopener" class="btn btn--primary">
+                  <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                  </svg>
+                  <span>Deschide pe Facebook ↗</span>
+                </a>
+                <button type="button" class="btn btn--secondary" id="videoFireworksBtn">🎆 Artificii pentru acest moment</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -533,7 +645,7 @@
               <h2>Invită familia și prietenii să lase o urare</h2>
               <p>Distribuie pagina Kameliei pe WhatsApp, Viber sau Facebook ca să adunăm cât mai multe amintiri și felicitări până la ziua ei.</p>
               <div class="popularity-stats">
-                <div class="stat-pill"><strong id="statPhotos">5</strong><span>Amintiri în albume</span></div>
+                <div class="stat-pill"><strong id="statPhotos">12</strong><span>Amintiri în albume</span></div>
                 <div class="stat-pill"><strong id="statWishes">7</strong><span>Urări confirmate</span></div>
                 <div class="stat-pill"><strong id="statLikes">0</strong><span>Inimioare primite</span></div>
               </div>

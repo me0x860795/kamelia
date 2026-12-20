@@ -1,8 +1,9 @@
 {
   "albums": [
     { "id": "sarbatori", "title": "Sărbători & Iarnă" },
-    { "id": "aniversari", "title": "Aniversări & Tort" },
-    { "id": "natura", "title": "Copilărie & Natură" },
+    { "id": "aniversari", "title": "Aniversări & Ținute" },
+    { "id": "natura", "title": "Copilărie & Tradiții" },
+    { "id": "familie", "title": "Momente în Familie" },
     { "id": "noi", "title": "Momente noi" }
   ],
   "photos": [
@@ -15,6 +16,22 @@
       "orientation": "portrait"
     },
     {
+      "src": "images/kamelia-11.jpg",
+      "album": "sarbatori",
+      "caption": "Strălucire lângă brad",
+      "alt": "Portret festiv cu Kamelia în rochiță albă cu paiete lângă brad",
+      "position": "center 16%",
+      "orientation": "portrait"
+    },
+    {
+      "src": "images/kamelia-12.jpg",
+      "album": "sarbatori",
+      "caption": "Rochița de sărbătoare",
+      "alt": "Kamelia în rochiță albă de prințesă în fața bradului împodobit",
+      "position": "center 18%",
+      "orientation": "portrait"
+    },
+    {
       "src": "images/kamelia-03.jpg",
       "album": "aniversari",
       "caption": "Primul tortuleț de poveste",
@@ -23,11 +40,35 @@
       "orientation": "landscape"
     },
     {
+      "src": "images/kamelia-08.jpg",
+      "album": "aniversari",
+      "caption": "Prințesă în rochiță roșie",
+      "alt": "Kamelia în rochiță roșie elegantă cu coșuleț de flori",
+      "position": "center 20%",
+      "orientation": "portrait"
+    },
+    {
       "src": "images/kamelia-04.jpg",
       "album": "natura",
       "caption": "Zâmbet de vară",
       "alt": "Portret cu Kamelia purtând bentiță roșie cu fundă",
       "position": "center 20%",
+      "orientation": "portrait"
+    },
+    {
+      "src": "images/kamelia-06.jpg",
+      "album": "natura",
+      "caption": "Privire curioasă",
+      "alt": "Portret de studio cu Kamelia în rochiță pastelată și bentiță cu flori",
+      "position": "center 20%",
+      "orientation": "portrait"
+    },
+    {
+      "src": "images/kamelia-10.jpg",
+      "album": "natura",
+      "caption": "Tradiție și toamnă dulce",
+      "alt": "Kamelia în ie tradițională cu trandafir roșu în păr și struguri",
+      "position": "center 18%",
       "orientation": "portrait"
     },
     {
@@ -44,6 +85,22 @@
       "caption": "Printre flori de lavandă",
       "alt": "Kamelia râzând într-o căruță de lemn lângă un câmp de lavandă",
       "position": "center 14%",
+      "orientation": "portrait"
+    },
+    {
+      "src": "images/kamelia-07.jpg",
+      "album": "familie",
+      "caption": "Crăciun împreună cu tata",
+      "alt": "Tata ținând-o în brațe pe micuța Kamelia între brazi împodobiți",
+      "position": "center 16%",
+      "orientation": "portrait"
+    },
+    {
+      "src": "images/kamelia-09.jpg",
+      "album": "familie",
+      "caption": "Cu dragoste în familie",
+      "alt": "Mama și tata împreună ținând un porumbel alb",
+      "position": "center 16%",
       "orientation": "portrait"
     }
   ]

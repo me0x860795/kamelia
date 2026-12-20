@@ -62,6 +62,8 @@ a { color: inherit; text-decoration: none; }
 .ui-icon--sm { width: 15px; height: 15px; }
 .ui-icon--xs { width: 13px; height: 13px; }
 
+.hidden { display: none !important; }
+
 /* ---------- Watercolor Atelier Fixed Backdrop & Ambient ---------- */
 .atelier-backdrop {
   position: fixed;
@@ -92,6 +94,7 @@ a { color: inherit; text-decoration: none; }
   transition: width 0.08s linear;
 }
 
+#snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
 .ambient-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 
@@ -531,6 +534,167 @@ a { color: inherit; text-decoration: none; }
 .share-btn--fb:hover { background: #eef5ff; border-color: #1877f2; color: #1158b8; }
 .share-btn--copy:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 
+/* ---------- Winter Holidays & New Year Countdown / Jan 1 Celebration ---------- */
+.winter-card {
+  background: linear-gradient(135deg, rgba(255, 253, 250, 0.92), rgba(246, 248, 253, 0.92));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--hairline-gold);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 3.8vw, 38px);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+.winter-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.winter-header .section-kicker { margin-bottom: 0; }
+.winter-preview-btn {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hairline-gold);
+  background: rgba(255, 253, 250, 0.95);
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.winter-preview-btn:hover,
+.winter-preview-btn[aria-pressed="true"] {
+  background: var(--gold-tint);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+.winter-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: center;
+}
+.winter-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.winter-year { font-style: italic; color: var(--rose); }
+.winter-text { font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 18px; }
+.winter-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.ny-timer-box {
+  background: rgba(255, 253, 250, 0.88);
+  border: 1px solid var(--hairline-gold);
+  border-radius: 22px;
+  padding: 18px;
+  text-align: center;
+}
+.ny-timer-caption { font-size: 0.82rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+.ny-tile { background: linear-gradient(160deg, #fffefb, #fbf5ea); }
+.ny-tile .num { color: var(--ink); }
+
+.ny-greeting-box {
+  text-align: center;
+  padding: 18px 12px 10px;
+}
+.ny-greeting-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--gold-tint), var(--rose-tint));
+  border: 1px solid var(--hairline-gold);
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--rose-deep);
+  margin-bottom: 12px;
+}
+.ny-greeting-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+  font-weight: 600;
+  color: var(--rose-deep);
+  margin-bottom: 10px;
+}
+.ny-greeting-text {
+  font-size: 1.04rem;
+  color: var(--ink-muted);
+  max-width: 52ch;
+  margin: 0 auto 20px;
+}
+
+/* ---------- Facebook Reel Video Showcase ---------- */
+.video-showcase {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: clamp(22px, 4vw, 40px);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 42px);
+  align-items: center;
+}
+.video-frame-wrap {
+  width: 100%;
+  max-width: 340px;
+  background: #fffdfb;
+  padding: 10px;
+  border-radius: 26px;
+  border: 1px solid var(--hairline-gold);
+  box-shadow: var(--shadow-md);
+  margin-inline: auto;
+}
+.video-frame-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #1a111e;
+}
+.video-frame-inner iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-editorial { text-align: left; }
+.video-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.video-editorial h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.video-editorial p {
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+  margin-bottom: 20px;
+  max-width: 46ch;
+}
+.video-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
 /* ---------- Footer ---------- */
 .site-footer { padding: 24px 16px 46px; color: var(--ink-muted); font-size: 0.86rem; }
 .footer-inner { max-width: 1180px; margin-inline: auto; padding-top: 22px; border-top: 1px solid var(--hairline-gold); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
@@ -558,7 +722,10 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .nav-links { display: none; }
-  .hero-grid, .studio-grid, .guestbook-layout, .share-card { grid-template-columns: 1fr; }
+  .hero-grid, .studio-grid, .guestbook-layout, .share-card, .winter-grid, .video-showcase { grid-template-columns: 1fr; }
+  .video-editorial { text-align: center; }
+  .video-editorial p { margin-inline: auto; }
+  .video-actions { justify-content: center; }
   .hero-showcase { order: -1; padding: 4px 12px 10px; }
   .polaroid-back { max-width: 244px; transform: rotate(6deg) translate(16px, 10px); }
   .polaroid-main { max-width: 286px; }

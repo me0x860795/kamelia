@@ -76,6 +76,79 @@
     });
   }
 
+  // ---------- Winter Holiday Snowflakes & Starlight (#snowCanvas) ----------
+  const snowCanvas = document.getElementById('snowCanvas');
+  const snowCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
+  let snowFlakes = [];
+  let snowAnimId = null;
+
+  function isWinterSeason(now = new Date()) {
+    const m = now.getMonth();
+    const d = now.getDate();
+    return m === 11 || (m === 0 && d <= 14);
+  }
+
+  function initSnowflakes() {
+    if (!snowCanvas || !snowCtx || prefersReducedMotion || !isWinterSeason()) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    snowCanvas.width = window.innerWidth * dpr;
+    snowCanvas.height = window.innerHeight * dpr;
+    snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = window.innerWidth < 640 ? 28 : 52;
+    snowFlakes = Array.from({ length: count }, (_, i) => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 1.6 + Math.random() * 2.8,
+      vy: 0.45 + Math.random() * 0.9,
+      vx: (Math.random() - 0.5) * 0.35,
+      swayPhase: Math.random() * Math.PI * 2,
+      gold: i % 5 === 0,
+      alpha: 0.35 + Math.random() * 0.45
+    }));
+
+    if (!snowAnimId) snowAnimId = requestAnimationFrame(tickSnow);
+  }
+
+  function tickSnow() {
+    if (!snowCtx) return;
+    snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    for (const f of snowFlakes) {
+      f.swayPhase += 0.015;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.swayPhase) * 0.32;
+
+      if (f.y > window.innerHeight + 10) {
+        f.y = -10;
+        f.x = Math.random() * window.innerWidth;
+      }
+      if (f.x > window.innerWidth + 10) f.x = -10;
+      if (f.x < -10) f.x = window.innerWidth + 10;
+
+      snowCtx.save();
+      snowCtx.globalAlpha = f.alpha;
+      snowCtx.beginPath();
+      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = f.gold ? '#e8c47b' : '#ffffff';
+      snowCtx.shadowColor = f.gold ? 'rgba(212, 170, 103, 0.7)' : 'rgba(255, 255, 255, 0.9)';
+      snowCtx.shadowBlur = f.gold ? 8 : 6;
+      snowCtx.fill();
+      snowCtx.restore();
+    }
+
+    snowAnimId = requestAnimationFrame(tickSnow);
+  }
+
+  initSnowflakes();
+  window.addEventListener('resize', () => {
+    if (!snowCanvas || !snowCtx || !isWinterSeason() || prefersReducedMotion) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    snowCanvas.width = window.innerWidth * dpr;
+    snowCanvas.height = window.innerHeight * dpr;
+    snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  });
+
   // ---------- Canvas Celebration Engine: Confetti & Starburst Fireworks ----------
   const confettiCanvas = document.getElementById('confettiCanvas');
   const ctx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
@@ -184,10 +257,102 @@
 
   document.getElementById('fireworksBtn')?.addEventListener('click', () => launchFireworks(3));
   document.getElementById('studioFireworksBtn')?.addEventListener('click', () => launchFireworks(4));
+  document.getElementById('winterFireworksBtn')?.addEventListener('click', () => launchFireworks(4));
+  document.getElementById('nyCelebrateFireworksBtn')?.addEventListener('click', () => {
+    launchFireworks(5);
+    launchConfetti(window.innerWidth / 2, window.innerHeight * 0.3, 95);
+  });
+  document.getElementById('videoFireworksBtn')?.addEventListener('click', () => launchFireworks(3));
   document.getElementById('studioConfettiBtn')?.addEventListener('click', (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     launchConfetti(r.left + r.width / 2, r.top, 110);
   });
+
+  // ---------- Winter Holidays Countdown & January 1st New Year Celebration ----------
+  const revelionSection = document.getElementById('revelion');
+  const newYearCountdownBox = document.getElementById('newYearCountdownBox');
+  const newYearGreetingBox = document.getElementById('newYearGreetingBox');
+  const winterKickerText = document.getElementById('winterKickerText');
+  const nyTargetYearEl = document.getElementById('nyTargetYear');
+  const nyTargetNumEl = document.getElementById('nyTargetNum');
+  const nyCelebrateYearEl = document.getElementById('nyCelebrateYear');
+  const previewNewYearBtn = document.getElementById('previewNewYearBtn');
+
+  let forceNewYearDemo = new URLSearchParams(window.location.search).get('demo') === 'anulnou';
+  let newYearFireworksFired = false;
+  let newYearBurstTimer = null;
+
+  function startNewYearFireworksShow() {
+    if (newYearFireworksFired) return;
+    newYearFireworksFired = true;
+    launchFireworks(5);
+    launchConfetti(window.innerWidth / 2, window.innerHeight * 0.25, 90);
+    if (!newYearBurstTimer) {
+      newYearBurstTimer = setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          launchFireworks(2);
+        }
+      }, 9000);
+    }
+  }
+
+  function stopNewYearFireworksShow() {
+    newYearFireworksFired = false;
+    if (newYearBurstTimer) {
+      clearInterval(newYearBurstTimer);
+      newYearBurstTimer = null;
+    }
+  }
+
+  function renderNewYear() {
+    if (!revelionSection) return;
+    const now = new Date();
+    const isJan1 = now.getMonth() === 0 && now.getDate() === 1;
+    const inWinter = isWinterSeason(now) || forceNewYearDemo;
+
+    revelionSection.classList.toggle('hidden', !inWinter);
+    if (!inWinter) return;
+
+    const showCelebration = isJan1 || forceNewYearDemo;
+    const celebrateYear = isJan1 ? now.getFullYear() : now.getFullYear() + 1;
+
+    newYearCountdownBox?.classList.toggle('hidden', showCelebration);
+    newYearGreetingBox?.classList.toggle('hidden', !showCelebration);
+
+    if (showCelebration) {
+      if (winterKickerText) winterKickerText.textContent = '1 Ianuarie • Anul Nou Fericit!';
+      if (nyCelebrateYearEl) nyCelebrateYearEl.textContent = String(celebrateYear);
+      startNewYearFireworksShow();
+    } else {
+      stopNewYearFireworksShow();
+      if (winterKickerText) winterKickerText.textContent = 'Sărbători de Iarnă • Magie & Zăpadă';
+      const targetYear = now.getFullYear() + 1;
+      const targetDate = new Date(targetYear, 0, 1, 0, 0, 0);
+      const diff = Math.max(0, targetDate.getTime() - now.getTime());
+
+      if (nyTargetYearEl) nyTargetYearEl.textContent = `Anul Nou ${targetYear}`;
+      if (nyTargetNumEl) nyTargetNumEl.textContent = String(targetYear);
+
+      const nyDays = document.getElementById('nyDays');
+      const nyHours = document.getElementById('nyHours');
+      const nyMinutes = document.getElementById('nyMinutes');
+      const nySeconds = document.getElementById('nySeconds');
+      if (nyDays) nyDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      if (nyHours) nyHours.textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
+      if (nyMinutes) nyMinutes.textContent = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
+      if (nySeconds) nySeconds.textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
+    }
+  }
+
+  previewNewYearBtn?.addEventListener('click', () => {
+    forceNewYearDemo = !forceNewYearDemo;
+    previewNewYearBtn.setAttribute('aria-pressed', String(forceNewYearDemo));
+    previewNewYearBtn.textContent = forceNewYearDemo ? 'Înapoi la numărătoare ⏳' : 'Previzualizează 1 Ianuarie ✨';
+    renderNewYear();
+  });
+
+  renderNewYear();
+  setInterval(renderNewYear, 1000);
 
   // ---------- Soft Music Box Melody ----------
   let audioCtx = null;
@@ -385,15 +550,23 @@
   const FALLBACK_DATA = {
     albums: [
       { id: 'sarbatori', title: 'Sărbători & Iarnă' },
-      { id: 'aniversari', title: 'Aniversări & Tort' },
-      { id: 'natura', title: 'Copilărie & Natură' }
+      { id: 'aniversari', title: 'Aniversări & Ținute' },
+      { id: 'natura', title: 'Copilărie & Tradiții' },
+      { id: 'familie', title: 'Momente în Familie' }
     ],
     photos: [
       { src: 'images/kamelia-02.jpg', album: 'sarbatori', albumTitle: 'Sărbători & Iarnă', caption: 'Magia sărbătorilor de iarnă', alt: 'Kamelia lângă bradul de Crăciun cu luminițe aurii', position: 'center 16%', orientation: 'portrait' },
-      { src: 'images/kamelia-03.jpg', album: 'aniversari', albumTitle: 'Aniversări & Tort', caption: 'Primul tortuleț de poveste', alt: 'Kamelia cu un tortuleț alb de studio', position: 'center 24%', orientation: 'landscape' },
-      { src: 'images/kamelia-04.jpg', album: 'natura', albumTitle: 'Copilărie & Natură', caption: 'Zâmbet de vară', alt: 'Portret cu Kamelia purtând bentiță roșie cu fundă', position: 'center 20%', orientation: 'portrait' },
-      { src: 'images/kamelia-01.jpg', album: 'natura', albumTitle: 'Copilărie & Natură', caption: 'La ceai cu prietenii', alt: 'Kamelia jucându-se cu ceșcuțe de ceai', position: 'center 15%', orientation: 'portrait' },
-      { src: 'images/kamelia-05.jpg', album: 'natura', albumTitle: 'Copilărie & Natură', caption: 'Printre flori de lavandă', alt: 'Kamelia râzând într-o căruță de lemn lângă un câmp de lavandă', position: 'center 14%', orientation: 'portrait' }
+      { src: 'images/kamelia-11.jpg', album: 'sarbatori', albumTitle: 'Sărbători & Iarnă', caption: 'Strălucire lângă brad', alt: 'Portret festiv cu Kamelia în rochiță albă cu paiete lângă brad', position: 'center 16%', orientation: 'portrait' },
+      { src: 'images/kamelia-12.jpg', album: 'sarbatori', albumTitle: 'Sărbători & Iarnă', caption: 'Rochița de sărbătoare', alt: 'Kamelia în rochiță albă de prințesă în fața bradului împodobit', position: 'center 18%', orientation: 'portrait' },
+      { src: 'images/kamelia-03.jpg', album: 'aniversari', albumTitle: 'Aniversări & Ținute', caption: 'Primul tortuleț de poveste', alt: 'Kamelia cu un tortuleț alb de studio', position: 'center 24%', orientation: 'landscape' },
+      { src: 'images/kamelia-08.jpg', album: 'aniversari', albumTitle: 'Aniversări & Ținute', caption: 'Prințesă în rochiță roșie', alt: 'Kamelia în rochiță roșie elegantă cu coșuleț de flori', position: 'center 20%', orientation: 'portrait' },
+      { src: 'images/kamelia-04.jpg', album: 'natura', albumTitle: 'Copilărie & Tradiții', caption: 'Zâmbet de vară', alt: 'Portret cu Kamelia purtând bentiță roșie cu fundă', position: 'center 20%', orientation: 'portrait' },
+      { src: 'images/kamelia-06.jpg', album: 'natura', albumTitle: 'Copilărie & Tradiții', caption: 'Privire curioasă', alt: 'Portret de studio cu Kamelia în rochiță pastelată și bentiță cu flori', position: 'center 20%', orientation: 'portrait' },
+      { src: 'images/kamelia-10.jpg', album: 'natura', albumTitle: 'Copilărie & Tradiții', caption: 'Tradiție și toamnă dulce', alt: 'Kamelia în ie tradițională cu trandafir roșu în păr și struguri', position: 'center 18%', orientation: 'portrait' },
+      { src: 'images/kamelia-01.jpg', album: 'natura', albumTitle: 'Copilărie & Tradiții', caption: 'La ceai cu prietenii', alt: 'Kamelia jucându-se cu ceșcuțe de ceai', position: 'center 15%', orientation: 'portrait' },
+      { src: 'images/kamelia-05.jpg', album: 'natura', albumTitle: 'Copilărie & Tradiții', caption: 'Printre flori de lavandă', alt: 'Kamelia râzând într-o căruță de lemn lângă un câmp de lavandă', position: 'center 14%', orientation: 'portrait' },
+      { src: 'images/kamelia-07.jpg', album: 'familie', albumTitle: 'Momente în Familie', caption: 'Crăciun împreună cu tata', alt: 'Tata ținând-o în brațe pe micuța Kamelia între brazi împodobiți', position: 'center 16%', orientation: 'portrait' },
+      { src: 'images/kamelia-09.jpg', album: 'familie', albumTitle: 'Momente în Familie', caption: 'Cu dragoste în familie', alt: 'Mama și tata împreună ținând un porumbel alb', position: 'center 16%', orientation: 'portrait' }
     ]
   };
 
@@ -946,7 +1119,7 @@
   });
 
   // ---------- Active Nav Tracking ----------
-  const sections = ['acasa', 'aniversare', 'albume', 'tort', 'urari']
+  const sections = ['acasa', 'aniversare', 'albume', 'video', 'tort', 'urari']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const allNavItems = Array.from(document.querySelectorAll('.nav-link, .dock-link'));

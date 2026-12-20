@@ -3,8 +3,9 @@ const GITHUB_API_BASE = "https://api.github.com/repos/me0x860795/kamelia/content
 
 const DEFAULT_ALBUMS = {
   sarbatori: { id: "sarbatori", title: "Sărbători & Iarnă" },
-  aniversari: { id: "aniversari", title: "Aniversări & Tort" },
-  natura: { id: "natura", title: "Copilărie & Natură" },
+  aniversari: { id: "aniversari", title: "Aniversări & Ținute" },
+  natura: { id: "natura", title: "Copilărie & Tradiții" },
+  familie: { id: "familie", title: "Momente în Familie" },
   noi: { id: "noi", title: "Momente noi" }
 };
 
