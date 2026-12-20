@@ -42,7 +42,9 @@ export async function onRequestPost(context) {
   }
 
   const target = typeof body?.target === "string" ? body.target.trim() : "";
-  if (!/^images\/[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(target) || target.includes("..") || target.length > 200) {
+  const isLocalImage = /^images\/[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(target) && !target.includes("..");
+  const isUploadedMedia = /^api\/media\?id=[1-9]\d{0,9}$/.test(target);
+  if ((!isLocalImage && !isUploadedMedia) || target.length > 200) {
     return Response.json({ error: "Fotografie invalidă" }, { status: 400 });
   }
 

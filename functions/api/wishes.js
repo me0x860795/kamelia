@@ -1,3 +1,5 @@
+const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+
 export async function ensureSchema(db) {
   try {
     await db.prepare("SELECT approved, likes FROM wishes LIMIT 1").first();
@@ -23,6 +25,68 @@ export async function ensureSchema(db) {
     ).run();
   } catch {
     // Ignore if table exists
+  }
+
+  try {
+    await db.prepare(
+      `CREATE TABLE IF NOT EXISTS site_photos (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        album TEXT NOT NULL DEFAULT 'noi',
+        caption TEXT NOT NULL DEFAULT 'Moment prețios cu Kamelia',
+        alt TEXT NOT NULL DEFAULT 'Kamelia',
+        orientation TEXT NOT NULL DEFAULT 'portrait',
+        position TEXT NOT NULL DEFAULT 'center 20%',
+        mime TEXT NOT NULL DEFAULT 'image/jpeg',
+        data_url TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      )`
+    ).run();
+  } catch {
+    // Ignore if table exists
+  }
+}
+
+async function verifyTurnstile(context, body) {
+  const secret = context.env.TURNSTILE_SECRET;
+  if (!secret) return { ok: true };
+
+  const expectedHostnames = new Set(
+    String(context.env.TURNSTILE_HOSTNAMES || "")
+      .split(",")
+      .map((h) => h.trim())
+      .filter(Boolean)
+  );
+  const token =
+    typeof body.turnstileToken === "string"
+      ? body.turnstileToken
+      : typeof body["cf-turnstile-response"] === "string"
+        ? body["cf-turnstile-response"]
+        : "";
+
+  if (expectedHostnames.size === 0 || !token || token.length > 2048) {
+    return { ok: false };
+  }
+
+  try {
+    const verifyRes = await fetch(TURNSTILE_VERIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      signal: AbortSignal.timeout(10000),
+      body: new URLSearchParams({
+        secret,
+        response: token,
+        remoteip: context.request.headers.get("CF-Connecting-IP") || ""
+      })
+    });
+    if (!verifyRes.ok) return { ok: false };
+    const result = await verifyRes.json();
+    const valid =
+      result.success === true &&
+      result.action === "wish_submit" &&
+      expectedHostnames.has(result.hostname);
+    return { ok: valid };
+  } catch {
+    return { ok: false };
   }
 }
 
@@ -83,6 +147,18 @@ export async function onRequestPost(context) {
       return Response.json({ success: true, likes: row?.likes ?? 0 });
     }
 
+    if (body.website) {
+      return Response.json({ error: "Spam detectat" }, { status: 400 });
+    }
+
+    const turnstile = await verifyTurnstile(context, body);
+    if (!turnstile.ok) {
+      return Response.json(
+        { error: "Verificarea anti-bot a eșuat. Reîncarcă pagina și încearcă din nou." },
+        { status: 403 }
+      );
+    }
+
     const rawName = typeof body.name === "string" ? body.name.trim() : "";
     const name = rawName || "Anonim";
     const message = typeof body.message === "string" ? body.message.trim() : "";
@@ -96,9 +172,6 @@ export async function onRequestPost(context) {
     if (name.length > 50) {
       return Response.json({ error: "Nume prea lung" }, { status: 400 });
     }
-    if (body.website) {
-      return Response.json({ error: "Spam detectat" }, { status: 400 });
-    }
 
     await db
       .prepare(
@@ -107,6 +180,16 @@ export async function onRequestPost(context) {
       )
       .bind(name, message)
       .run();
+
+    if (context.env.EMAIL_NOTIFY && typeof context.waitUntil === "function") {
+      context.waitUntil(
+        context.env.EMAIL_NOTIFY.fetch("https://notify.internal/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, message })
+        }).catch(() => {})
+      );
+    }
 
     return Response.json({
       success: true,

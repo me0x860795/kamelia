@@ -1,3 +1,5 @@
+import { ensureSchema } from "./wishes.js";
+
 const IMAGE_EXT_RE = /\.(jpe?g|png|webp|avif|gif)$/i;
 const GITHUB_API_BASE = "https://api.github.com/repos/me0x860795/kamelia/contents";
 
@@ -137,9 +139,33 @@ export async function onRequestGet(context) {
     // Fall back silently to manifestPhotos
   }
 
+  // Merge admin-uploaded photos stored in D1 (newest first)
+  try {
+    if (context.env?.DB) {
+      await ensureSchema(context.env.DB);
+      const { results } = await context.env.DB
+        .prepare("SELECT id, album, caption, alt, orientation, position FROM site_photos ORDER BY id DESC")
+        .all();
+      for (const row of results || []) {
+        const src = `api/media?id=${row.id}`;
+        bySrc.set(src, {
+          src,
+          album: row.album || "noi",
+          caption: row.caption || "Moment prețios cu Kamelia",
+          alt: row.alt || row.caption || "Kamelia",
+          position: row.position || "center 20%",
+          orientation: row.orientation === "landscape" ? "landscape" : "portrait",
+          uploaded: true
+        });
+      }
+    }
+  } catch {
+    // Continue gracefully with static/GitHub photos
+  }
+
   const photos = [];
   for (const photo of bySrc.values()) {
-    if (await assetExists(context, photo.src)) {
+    if (photo.src.startsWith("api/media?") || (await assetExists(context, photo.src))) {
       const albumMeta = customAlbums[photo.album] || DEFAULT_ALBUMS[photo.album] || {
         id: photo.album,
         title: formatTitle(photo.album)
@@ -165,6 +191,6 @@ export async function onRequestGet(context) {
       albums: Array.from(albumMap.values()),
       photos
     },
-    { headers: { "Cache-Control": "public, max-age=60" } }
+    { headers: { "Cache-Control": "public, max-age=15" } }
   );
 }

@@ -6,20 +6,39 @@
   <title>Kamelia — Povestea unei Prințese</title>
   <meta name="description" content="Sărbătorim o prințesă specială: Kamelia! Numărătoare inversă spre aniversarea de 4 ani, albume foto organizate, tort cu artificii, aprecieri și cartea de urări.">
   <meta name="theme-color" content="#faf6f2">
+  <link rel="canonical" href="https://kamelia.md/">
   <meta property="og:title" content="Kamelia — La mulți ani! 🌸">
   <meta property="og:description" content="Intră în lumea Kameliei: albume foto magice, tort interactiv cu artificii și cartea de urări pentru aniversarea ei!">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kamelia.md/">
-  <meta property="og:image" content="https://kamelia.md/images/kamelia-02.jpg">
+  <meta property="og:image" content="https://kamelia.md/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kamelia — La mulți ani!">
   <meta name="twitter:description" content="Albume foto, tort interactiv cu artificii și urări pentru Kamelia.">
-  <meta name="twitter:image" content="https://kamelia.md/images/kamelia-02.jpg">
+  <meta name="twitter:image" content="https://kamelia.md/assets/og-cover.jpg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Kamelia — Povestea unei Prințese",
+    "url": "https://kamelia.md/",
+    "inLanguage": "ro",
+    "description": "Albume foto organizate, tort interactiv cu artificii și cartea de urări pentru aniversarea Kameliei.",
+    "image": "https://kamelia.md/assets/og-cover.jpg"
+  }
+  </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "47b49710c5b84fac80ed167d2b958329"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onKameliaTurnstileLoad&render=explicit" async defer></script>
   <style>
 :root {
   --bg-ivory: #faf6f2;
@@ -952,6 +971,240 @@ a { color: inherit; text-decoration: none; }
   .modal-prev { left: 10px; } .modal-next { right: 10px; } .modal-close { top: 12px; right: 12px; } .modal-btn { width: 42px; height: 42px; }
 }
 
+/* ---------- New Upgrades: Timeline Archive, Slideshow, Wishes Filters, Turnstile & QR Modal ---------- */
+.timeline-strip {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--hairline-gold);
+}
+.timeline-strip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.timeline-chapter {
+  background: rgba(255, 253, 250, 0.92);
+  border: 1px solid var(--hairline-gold);
+  border-radius: 16px;
+  padding: 14px 15px;
+  position: relative;
+}
+.timeline-chapter.is-current {
+  background: linear-gradient(135deg, #fff6fa, #fffbf2);
+  border-color: rgba(213, 63, 119, 0.42);
+  box-shadow: var(--shadow-xs);
+}
+.timeline-year {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--rose-tint);
+  color: var(--rose-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.timeline-chapter h4 {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.timeline-chapter p {
+  font-size: 0.81rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.album-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-bottom: 24px;
+}
+.album-toolbar .album-tabs { margin-bottom: 0; }
+.slideshow-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 17px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(173, 52, 91, 0.28);
+  background: linear-gradient(135deg, #fff5f9, #fffaf2);
+  color: var(--rose-deep);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.slideshow-launch-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); background: var(--rose-tint); }
+
+.video-fallback-note {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+.video-frame-inner video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #1a111e;
+}
+
+.turnstile-box {
+  margin: 4px 0 14px;
+  min-height: 2px;
+  display: flex;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.wishes-header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.wishes-filters {
+  display: inline-flex;
+  gap: 6px;
+}
+.wish-filter-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-gold);
+  background: #fffdfb;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.wish-filter-btn.is-active {
+  background: var(--ink);
+  color: #fff;
+  border-color: transparent;
+}
+.wishes-more-wrap {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.share-btn--qr {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #fff5f9, #fdf4e4);
+  border-color: rgba(185, 132, 59, 0.45);
+  color: var(--rose-deep);
+}
+.share-btn--qr:hover {
+  background: linear-gradient(135deg, var(--rose-deep), var(--rose-bright));
+  color: #fff;
+  border-color: transparent;
+}
+
+.modal-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+.modal-tool-btn:hover { background: rgba(255, 255, 255, 0.26); }
+.modal-tool-btn.is-playing { background: #e4be7b; color: #211026; border-color: transparent; }
+
+.qr-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(23, 12, 29, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+.qr-modal.is-open { opacity: 1; visibility: visible; }
+.qr-dialog {
+  position: relative;
+  width: min(100%, 420px);
+  background: #fffdfb;
+  border: 1px solid var(--hairline-gold);
+  border-radius: 26px;
+  padding: 26px 22px;
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(23, 12, 29, 0.4);
+}
+.qr-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-gold);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+.qr-dialog h3 {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.qr-dialog p {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+}
+.qr-canvas-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.qr-canvas-wrap canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid var(--hairline-gold);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 960px) {
+  .timeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .timeline-grid { grid-template-columns: 1fr; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
@@ -1309,6 +1562,32 @@ a { color: inherit; text-decoration: none; }
                 </div>
               </div>
             </div>
+
+            <div class="timeline-strip reveal">
+              <span class="timeline-strip-label">📖 Cronologia Kameliei pe ani</span>
+              <div class="timeline-grid">
+                <article class="timeline-chapter">
+                  <span class="timeline-year">22 Iulie 2023</span>
+                  <h4>Venirea pe lume</h4>
+                  <p>Prima zi din poveste și primele zâmbete în brațele părinților.</p>
+                </article>
+                <article class="timeline-chapter">
+                  <span class="timeline-year">2024 • 1 An</span>
+                  <h4>Primul tortuleț</h4>
+                  <p>Primi pași, descoperiri și primul Crăciun lângă bradul împodobit.</p>
+                </article>
+                <article class="timeline-chapter">
+                  <span class="timeline-year">2025 • 2 Ani</span>
+                  <h4>Flori &amp; Tradiție</h4>
+                  <p>Vară printre lavandă, port tradițional și povești la ceai.</p>
+                </article>
+                <article class="timeline-chapter is-current">
+                  <span class="timeline-year">2026–2027 • 3 → 4 Ani</span>
+                  <h4>Capitolul de acum</h4>
+                  <p>Sărbători de iarnă, urări de la toți cei dragi și pregătiri de 4 ani.</p>
+                </article>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1336,8 +1615,13 @@ a { color: inherit; text-decoration: none; }
             <p class="section-subtitle">Selectează un album pentru a descoperi momentele sau apasă pe orice fotografie pentru a o vedea mare.</p>
           </div>
 
-          <div class="album-tabs reveal" id="albumTabs" role="tablist" aria-label="Filtrează albumele foto">
-            <button type="button" class="album-tab is-active" role="tab" aria-selected="true" data-album="all">Toate amintirile</button>
+          <div class="album-toolbar reveal">
+            <div class="album-tabs" id="albumTabs" role="tablist" aria-label="Filtrează albumele foto">
+              <button type="button" class="album-tab is-active" role="tab" aria-selected="true" data-album="all">Toate amintirile</button>
+            </div>
+            <button type="button" class="slideshow-launch-btn" id="startSlideshowBtn" aria-label="Pornește prezentarea Slideshow pentru petrecere">
+              <span>▶ Slideshow petrecere</span>
+            </button>
           </div>
 
           <div class="album-grid" id="albumGrid" aria-live="polite">
@@ -1368,8 +1652,9 @@ a { color: inherit; text-decoration: none; }
 
           <div class="video-showcase reveal">
             <div class="video-frame-wrap">
-              <div class="video-frame-inner">
+              <div class="video-frame-inner" id="videoFrameInner">
                 <iframe
+                  id="fbReelIframe"
                   title="Video Kamelia pe Facebook Reel"
                   src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F5447497128809735&show_text=false&width=360"
                   scrolling="no"
@@ -1393,6 +1678,7 @@ a { color: inherit; text-decoration: none; }
                 </a>
                 <button type="button" class="btn btn--secondary" id="videoFireworksBtn">🎆 Artificii pentru acest moment</button>
               </div>
+              <p class="video-fallback-note">Dacă pe telefon browserul cere conectare Facebook în fereastra încorporată, apasă „Deschide pe Facebook ↗”.</p>
             </div>
           </div>
         </div>
@@ -1573,6 +1859,8 @@ a { color: inherit; text-decoration: none; }
                   <button type="button" class="sticker-chip" data-sticker="🎈" aria-label="Adaugă balon">🎈</button>
                 </div>
 
+                <div id="wishTurnstile" class="turnstile-box"></div>
+
                 <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
 
                 <button type="submit" class="btn btn--primary btn--full" id="sendBtn">Trimite felicitarea</button>
@@ -1582,10 +1870,19 @@ a { color: inherit; text-decoration: none; }
             <div class="wishes-panel reveal">
               <div class="wishes-header">
                 <h3>Urări confirmate</h3>
-                <span class="wishes-count" id="wishCountBadge">Se încarcă...</span>
+                <div class="wishes-header-tools">
+                  <div class="wishes-filters" role="group" aria-label="Sortează urările">
+                    <button type="button" class="wish-filter-btn is-active" id="wishFilterRecent">Recente</button>
+                    <button type="button" class="wish-filter-btn" id="wishFilterPopular">Apreciate ♥</button>
+                  </div>
+                  <span class="wishes-count" id="wishCountBadge">Se încarcă...</span>
+                </div>
               </div>
               <div id="comments" class="wishes-list" aria-live="polite">
                 <p class="wishes-state">Se încarcă felicitările...</p>
+              </div>
+              <div class="wishes-more-wrap hidden" id="wishesMoreWrap">
+                <button type="button" class="btn btn--secondary" id="loadMoreWishesBtn">Arată mai multe urări</button>
               </div>
             </div>
           </div>
@@ -1631,6 +1928,15 @@ a { color: inherit; text-decoration: none; }
                   <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
                 </svg>
                 <span>Copiază linkul</span>
+              </button>
+              <button type="button" class="share-btn share-btn--qr" id="openQrBtn">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <path d="M14 14h3v3h-3zM17 17h4v4h-4zM14 21h1"/>
+                </svg>
+                <span>Cod QR pentru invitație (PNG)</span>
               </button>
             </div>
           </div>
@@ -1697,6 +2003,9 @@ a { color: inherit; text-decoration: none; }
           <span id="modalCaption">Albumul Kameliei</span>
         </div>
         <div class="modal-bar-actions">
+          <button type="button" class="modal-tool-btn" id="modalSlideshowBtn" aria-pressed="false">▶ Slideshow</button>
+          <button type="button" class="modal-tool-btn" id="modalStoryCardBtn">🎨 Card Story</button>
+          <button type="button" class="modal-tool-btn" id="modalSharePhotoBtn">🔗 Link</button>
           <button type="button" class="modal-heart-btn" id="modalHeartBtn" aria-label="Apreciază fotografia">
             ♥ <span id="modalHeartCount">0</span>
           </button>
@@ -1705,6 +2014,19 @@ a { color: inherit; text-decoration: none; }
       </div>
     </div>
     <button type="button" class="modal-btn modal-next" id="nextPhoto" aria-label="Fotografia următoare">&#8250;</button>
+  </div>
+
+  <!-- Printable QR Invitation Modal -->
+  <div id="qrModal" class="qr-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="qrTitle">
+    <div class="qr-dialog">
+      <button type="button" class="qr-close-btn" id="closeQrBtn" aria-label="Închide fereastra QR">&times;</button>
+      <h3 id="qrTitle">Cod QR pentru invitație</h3>
+      <p>Printează sau trimite acest card: invitații scanează cu telefonul și intră direct pe <strong>kamelia.md</strong>.</p>
+      <div class="qr-canvas-wrap">
+        <canvas id="qrPosterCanvas" width="640" height="780"></canvas>
+      </div>
+      <button type="button" class="btn btn--primary btn--full" id="downloadQrBtn">⬇ Descarcă Cod QR (PNG)</button>
+    </div>
   </div>
 
   <script>
@@ -2398,6 +2720,10 @@ a { color: inherit; text-decoration: none; }
   const closePhotoBtn = document.getElementById('closePhoto');
   const prevPhotoBtn = document.getElementById('prevPhoto');
   const nextPhotoBtn = document.getElementById('nextPhoto');
+  const startSlideshowBtn = document.getElementById('startSlideshowBtn');
+  const modalSlideshowBtn = document.getElementById('modalSlideshowBtn');
+  const modalStoryCardBtn = document.getElementById('modalStoryCardBtn');
+  const modalSharePhotoBtn = document.getElementById('modalSharePhotoBtn');
 
   let allAlbums = [];
   let allPhotos = [];
@@ -2407,6 +2733,9 @@ a { color: inherit; text-decoration: none; }
   let wishTotalLikes = 0;
   let currentPhotoIdx = 0;
   let lastTriggerEl = null;
+  let slideshowTimer = null;
+  let isSlideshowPlaying = false;
+  let deepLinkHandled = false;
 
   const likedStorageKey = 'kamelia_liked_items';
   const likedSet = new Set(JSON.parse(localStorage.getItem(likedStorageKey) || '[]'));
@@ -2573,6 +2902,50 @@ a { color: inherit; text-decoration: none; }
     });
   }
 
+  function syncPhotoUrlParam(photoSrc) {
+    try {
+      const url = new URL(window.location.href);
+      if (photoSrc) url.searchParams.set('photo', photoSrc);
+      else url.searchParams.delete('photo');
+      window.history.replaceState({}, '', url.toString());
+    } catch {}
+  }
+
+  function stopSlideshow() {
+    if (slideshowTimer) {
+      clearInterval(slideshowTimer);
+      slideshowTimer = null;
+    }
+    isSlideshowPlaying = false;
+    if (modalSlideshowBtn) {
+      modalSlideshowBtn.classList.remove('is-playing');
+      modalSlideshowBtn.setAttribute('aria-pressed', 'false');
+      modalSlideshowBtn.textContent = '▶ Slideshow';
+    }
+  }
+
+  function startSlideshow() {
+    stopSlideshow();
+    isSlideshowPlaying = true;
+    if (modalSlideshowBtn) {
+      modalSlideshowBtn.classList.add('is-playing');
+      modalSlideshowBtn.setAttribute('aria-pressed', 'true');
+      modalSlideshowBtn.textContent = '⏸ Pauză';
+    }
+    slideshowTimer = setInterval(() => {
+      if (!modal?.classList.contains('is-open')) {
+        stopSlideshow();
+        return;
+      }
+      showPhotoAt(currentPhotoIdx + 1);
+    }, 3800);
+  }
+
+  function toggleSlideshow() {
+    if (isSlideshowPlaying) stopSlideshow();
+    else startSlideshow();
+  }
+
   function showPhotoAt(index) {
     const list = visiblePhotos.length ? visiblePhotos : allPhotos;
     if (!list.length || !modalImage) return;
@@ -2584,6 +2957,7 @@ a { color: inherit; text-decoration: none; }
     if (modalAlbumTag) modalAlbumTag.textContent = item.albumTitle || 'Album';
     if (modalCounter) modalCounter.textContent = `${currentPhotoIdx + 1} / ${list.length}`;
     if (modalHeartCount) modalHeartCount.textContent = String(photoLikesMap[item.src] || 0);
+    if (modal?.classList.contains('is-open')) syncPhotoUrlParam(item.src);
   }
 
   function openModalBySrc(src, triggerEl) {
@@ -2594,24 +2968,152 @@ a { color: inherit; text-decoration: none; }
       foundIdx = allPhotos.findIndex((p) => p.src === src);
     }
     lastTriggerEl = triggerEl || document.activeElement;
-    showPhotoAt(foundIdx >= 0 ? foundIdx : 0);
     modal?.classList.add('is-open');
     modal?.setAttribute('aria-hidden', 'false');
+    showPhotoAt(foundIdx >= 0 ? foundIdx : 0);
     document.documentElement.style.overflow = 'hidden';
     closePhotoBtn?.focus();
   }
 
   function closeModal() {
     if (!modal?.classList.contains('is-open')) return;
+    stopSlideshow();
+    syncPhotoUrlParam('');
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.documentElement.style.overflow = '';
     if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') lastTriggerEl.focus();
   }
 
+  async function downloadStoryCardForCurrentPhoto() {
+    const list = visiblePhotos.length ? visiblePhotos : allPhotos;
+    const item = list[currentPhotoIdx];
+    if (!item || !modalStoryCardBtn) return;
+
+    const origText = modalStoryCardBtn.textContent;
+    modalStoryCardBtn.disabled = true;
+    modalStoryCardBtn.textContent = 'Se creează...';
+
+    try {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = item.src;
+      });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const c = canvas.getContext('2d');
+
+      const grad = c.createLinearGradient(0, 0, 1080, 1350);
+      grad.addColorStop(0, '#faf6f2');
+      grad.addColorStop(0.55, '#f9edf1');
+      grad.addColorStop(1, '#f4eef7');
+      c.fillStyle = grad;
+      c.fillRect(0, 0, 1080, 1350);
+
+      // Decorative gold editorial frame
+      c.strokeStyle = 'rgba(185, 132, 59, 0.55)';
+      c.lineWidth = 3;
+      c.strokeRect(36, 36, 1008, 1278);
+
+      // Header text
+      c.fillStyle = '#ad345b';
+      c.font = '700 26px "Plus Jakarta Sans", sans-serif';
+      c.textAlign = 'center';
+      c.fillText(`KAMELIA • ${(item.albumTitle || 'AMINTIRI').toUpperCase()}`, 540, 106);
+
+      // Photo frame
+      const px = 90, py = 148, pw = 900, ph = 930, r = 34;
+      c.save();
+      c.shadowColor = 'rgba(39, 20, 43, 0.16)';
+      c.shadowBlur = 40;
+      c.shadowOffsetY = 18;
+      c.fillStyle = '#ffffff';
+      c.beginPath();
+      c.roundRect(px - 18, py - 18, pw + 36, ph + 148, r + 10);
+      c.fill();
+      c.restore();
+
+      c.save();
+      c.beginPath();
+      c.roundRect(px, py, pw, ph, r);
+      c.clip();
+      const srcAspect = img.naturalWidth / img.naturalHeight;
+      const dstAspect = pw / ph;
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+      if (srcAspect > dstAspect) {
+        sw = sh * dstAspect;
+        sx = (img.naturalWidth - sw) / 2;
+      } else {
+        sh = sw / dstAspect;
+        sy = (img.naturalHeight - sh) * 0.18;
+      }
+      c.drawImage(img, sx, sy, sw, sh, px, py, pw, ph);
+      c.restore();
+
+      // Caption & footer watermark
+      c.fillStyle = '#27142b';
+      c.font = 'italic 600 44px Georgia, serif';
+      c.fillText((item.caption || 'Povestea unei Prințese').slice(0, 42), 540, py + ph + 78);
+
+      c.fillStyle = '#8d7491';
+      c.font = '600 24px "Plus Jakarta Sans", sans-serif';
+      c.fillText('kamelia.md • Cu drag din albumul Kameliei 🌸', 540, 1280);
+
+      const url = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kamelia-card-${currentPhotoIdx + 1}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      modalStoryCardBtn.textContent = '✓ Salvat!';
+      setTimeout(() => { modalStoryCardBtn.textContent = origText; }, 1800);
+    } catch {
+      modalStoryCardBtn.textContent = 'Eroare card';
+      setTimeout(() => { modalStoryCardBtn.textContent = origText; }, 1800);
+    } finally {
+      modalStoryCardBtn.disabled = false;
+    }
+  }
+
   closePhotoBtn?.addEventListener('click', closeModal);
-  prevPhotoBtn?.addEventListener('click', (e) => { e.stopPropagation(); showPhotoAt(currentPhotoIdx - 1); });
-  nextPhotoBtn?.addEventListener('click', (e) => { e.stopPropagation(); showPhotoAt(currentPhotoIdx + 1); });
+  prevPhotoBtn?.addEventListener('click', (e) => { e.stopPropagation(); stopSlideshow(); showPhotoAt(currentPhotoIdx - 1); });
+  nextPhotoBtn?.addEventListener('click', (e) => { e.stopPropagation(); stopSlideshow(); showPhotoAt(currentPhotoIdx + 1); });
+  modalSlideshowBtn?.addEventListener('click', (e) => { e.stopPropagation(); toggleSlideshow(); });
+  modalStoryCardBtn?.addEventListener('click', (e) => { e.stopPropagation(); downloadStoryCardForCurrentPhoto(); });
+  modalSharePhotoBtn?.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const list = visiblePhotos.length ? visiblePhotos : allPhotos;
+    const item = list[currentPhotoIdx];
+    if (!item) return;
+    const photoUrl = `${window.location.origin}/?photo=${encodeURIComponent(item.src)}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `Kamelia — ${item.caption || 'Amintire'}`,
+          text: `${item.caption || 'Moment drag din albumul Kameliei'} 🌸`,
+          url: photoUrl
+        });
+        return;
+      } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(photoUrl);
+      modalSharePhotoBtn.textContent = '✓ Copiat!';
+      setTimeout(() => { modalSharePhotoBtn.textContent = '🔗 Link'; }, 2000);
+    } catch {}
+  });
+  startSlideshowBtn?.addEventListener('click', () => {
+    const list = visiblePhotos.length ? visiblePhotos : allPhotos;
+    if (!list.length) return;
+    openModalBySrc(list[0].src, startSlideshowBtn);
+    startSlideshow();
+  });
   modalHeartBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
     const list = visiblePhotos.length ? visiblePhotos : allPhotos;
@@ -2674,6 +3176,24 @@ a { color: inherit; text-decoration: none; }
 
     renderTabs();
     renderAlbumGrid();
+
+    if (!deepLinkHandled) {
+      deepLinkHandled = true;
+      try {
+        const reqPhoto = new URLSearchParams(window.location.search).get('photo');
+        if (reqPhoto) {
+          const match = allPhotos.find((p) => p.src === reqPhoto || p.src.split('/').pop() === reqPhoto);
+          if (match) openModalBySrc(match.src);
+        }
+      } catch {}
+    }
+
+    if (payload && typeof payload.videoUrl === 'string' && payload.videoUrl) {
+      const frameInner = document.getElementById('videoFrameInner');
+      if (frameInner) {
+        frameInner.innerHTML = `<video controls playsinline preload="metadata" src="${escapeHtml(payload.videoUrl)}"></video>`;
+      }
+    }
   }
 
   async function loadPhotosAndReactions() {
@@ -2706,7 +3226,7 @@ a { color: inherit; text-decoration: none; }
 
   loadPhotosAndReactions();
 
-  // ---------- Guestbook (/api/wishes) ----------
+  // ---------- Guestbook (/api/wishes) + Cloudflare Turnstile ----------
   const wishForm = document.getElementById('wishForm');
   const nameInput = document.getElementById('name');
   const messageInput = document.getElementById('message');
@@ -2717,6 +3237,36 @@ a { color: inherit; text-decoration: none; }
   const commentsContainer = document.getElementById('comments');
   const wishCountBadge = document.getElementById('wishCountBadge');
   const navWishCount = document.getElementById('navWishCount');
+  const wishFilterRecent = document.getElementById('wishFilterRecent');
+  const wishFilterPopular = document.getElementById('wishFilterPopular');
+  const wishesMoreWrap = document.getElementById('wishesMoreWrap');
+  const loadMoreWishesBtn = document.getElementById('loadMoreWishesBtn');
+
+  let allWishes = [];
+  let wishSortMode = 'recent';
+  let wishVisibleLimit = 8;
+  let wishWidgetId;
+  let turnstileToken = '';
+  let turnstileReady = false;
+
+  function initTurnstileWidget() {
+    const el = document.getElementById('wishTurnstile');
+    if (!el || !window.turnstile || wishWidgetId !== undefined) return;
+    try {
+      wishWidgetId = window.turnstile.render('#wishTurnstile', {
+        sitekey: '0x4AAAAAAG5b8rFvg6P1fljT',
+        action: 'wish_submit',
+        theme: 'light',
+        language: 'ro',
+        callback: (token) => { turnstileToken = token || ''; },
+        'expired-callback': () => { turnstileToken = ''; },
+        'error-callback': () => { turnstileToken = ''; }
+      });
+      turnstileReady = true;
+    } catch {}
+  }
+  window.onKameliaTurnstileLoad = initTurnstileWidget;
+  if (window.turnstile) initTurnstileWidget();
 
   function updateCharCounter() {
     if (charCount && messageInput) charCount.textContent = `${messageInput.value.length} / 500`;
@@ -2793,53 +3343,91 @@ a { color: inherit; text-decoration: none; }
     } catch {}
   }
 
+  function renderWishesList() {
+    if (!commentsContainer) return;
+    if (!allWishes.length) {
+      commentsContainer.innerHTML = '<p class="wishes-state">Fii primul care lasă o felicitare pentru Kamelia 💕</p>';
+      wishesMoreWrap?.classList.add('hidden');
+      return;
+    }
+
+    const sorted = [...allWishes];
+    if (wishSortMode === 'popular') {
+      sorted.sort((a, b) => Number(b.likes || 0) - Number(a.likes || 0) || Number(b.id || 0) - Number(a.id || 0));
+    }
+
+    const slice = sorted.slice(0, wishVisibleLimit);
+    commentsContainer.innerHTML = slice.map((item) => {
+      const author = (item.name || 'Anonim').trim() || 'Anonim';
+      const initial = author.charAt(0).toUpperCase() || 'A';
+      const likes = Number(item.likes || 0);
+      const likedCls = likedSet.has(`wish:${item.id}`) ? 'is-liked' : '';
+      return `
+        <article class="wish-item">
+          <div class="wish-avatar" style="background:${getAvatarStyle(author)}" aria-hidden="true">${escapeHtml(initial)}</div>
+          <div>
+            <div class="wish-meta">
+              <strong class="wish-author">${escapeHtml(author)}</strong>
+              <div class="wish-meta-right">
+                <time class="wish-date">${formatDate(item.created_at)}</time>
+                <button type="button" class="wish-like-btn ${likedCls}" data-wish-like="${item.id}" aria-label="Apreciază felicitarea">
+                  ♥ <span class="wish-like-count">${likes}</span>
+                </button>
+              </div>
+            </div>
+            <p class="wish-body">${escapeHtml(item.message)}</p>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    commentsContainer.querySelectorAll('[data-wish-like]').forEach((btn) => {
+      btn.addEventListener('click', () => likeWish(Number(btn.getAttribute('data-wish-like')), btn));
+    });
+
+    if (wishesMoreWrap && loadMoreWishesBtn) {
+      const remaining = sorted.length - slice.length;
+      wishesMoreWrap.classList.toggle('hidden', remaining <= 0);
+      if (remaining > 0) {
+        loadMoreWishesBtn.textContent = `Arată mai multe urări (${remaining} rămase)`;
+      }
+    }
+  }
+
+  wishFilterRecent?.addEventListener('click', () => {
+    wishSortMode = 'recent';
+    wishFilterRecent.classList.add('is-active');
+    wishFilterPopular?.classList.remove('is-active');
+    renderWishesList();
+  });
+
+  wishFilterPopular?.addEventListener('click', () => {
+    wishSortMode = 'popular';
+    wishFilterPopular.classList.add('is-active');
+    wishFilterRecent?.classList.remove('is-active');
+    renderWishesList();
+  });
+
+  loadMoreWishesBtn?.addEventListener('click', () => {
+    wishVisibleLimit += 10;
+    renderWishesList();
+  });
+
   async function loadWishes() {
     if (!commentsContainer) return;
     try {
       const res = await fetch('/api/wishes', { headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
-      const list = Array.isArray(data) ? data : [];
+      allWishes = Array.isArray(data) ? data : [];
 
-      if (wishCountBadge) wishCountBadge.textContent = list.length === 1 ? '1 felicitare' : `${list.length} felicitări`;
-      if (navWishCount) navWishCount.textContent = String(list.length);
-      if (statWishes) statWishes.textContent = String(list.length);
+      if (wishCountBadge) wishCountBadge.textContent = allWishes.length === 1 ? '1 felicitare' : `${allWishes.length} felicitări`;
+      if (navWishCount) navWishCount.textContent = String(allWishes.length);
+      if (statWishes) statWishes.textContent = String(allWishes.length);
 
-      wishTotalLikes = list.reduce((s, item) => s + Number(item.likes || 0), 0);
+      wishTotalLikes = allWishes.reduce((s, item) => s + Number(item.likes || 0), 0);
       updateTotalLikesStat();
-
-      if (!list.length) {
-        commentsContainer.innerHTML = '<p class="wishes-state">Fii primul care lasă o felicitare pentru Kamelia 💕</p>';
-        return;
-      }
-
-      commentsContainer.innerHTML = list.map((item) => {
-        const author = (item.name || 'Anonim').trim() || 'Anonim';
-        const initial = author.charAt(0).toUpperCase() || 'A';
-        const likes = Number(item.likes || 0);
-        const likedCls = likedSet.has(`wish:${item.id}`) ? 'is-liked' : '';
-        return `
-          <article class="wish-item">
-            <div class="wish-avatar" style="background:${getAvatarStyle(author)}" aria-hidden="true">${escapeHtml(initial)}</div>
-            <div>
-              <div class="wish-meta">
-                <strong class="wish-author">${escapeHtml(author)}</strong>
-                <div class="wish-meta-right">
-                  <time class="wish-date">${formatDate(item.created_at)}</time>
-                  <button type="button" class="wish-like-btn ${likedCls}" data-wish-like="${item.id}" aria-label="Apreciază felicitarea">
-                    ♥ <span class="wish-like-count">${likes}</span>
-                  </button>
-                </div>
-              </div>
-              <p class="wish-body">${escapeHtml(item.message)}</p>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      commentsContainer.querySelectorAll('[data-wish-like]').forEach((btn) => {
-        btn.addEventListener('click', () => likeWish(Number(btn.getAttribute('data-wish-like')), btn));
-      });
+      renderWishesList();
     } catch {
       commentsContainer.innerHTML = '<p class="wishes-state">Felicitările nu au putut fi încărcate momentan.</p>';
     }
@@ -2859,16 +3447,21 @@ a { color: inherit; text-decoration: none; }
       return;
     }
 
+    if (turnstileReady && !turnstileToken) {
+      showFeedback('Te rugăm să bifezi verificarea anti-bot de mai sus înainte de a trimite.', 'error');
+      return;
+    }
+
     if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = 'Se trimite...'; }
 
     try {
       const res = await fetch('/api/wishes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, message, website })
+        body: JSON.stringify({ name, message, website, turnstileToken })
       });
-      if (!res.ok) throw new Error('Request failed');
       const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Request failed');
 
       if (nameInput) nameInput.value = '';
       if (messageInput) messageInput.value = '';
@@ -2882,10 +3475,14 @@ a { color: inherit; text-decoration: none; }
       const r = sendBtn?.getBoundingClientRect();
       if (r) launchConfetti(r.left + r.width / 2, r.top, 80);
       await loadWishes();
-    } catch {
-      showFeedback('Nu am putut trimite felicitarea. Verifică conexiunea și încearcă din nou.', 'error');
+    } catch (err) {
+      showFeedback(err?.message || 'Nu am putut trimite felicitarea. Verifică conexiunea și încearcă din nou.', 'error');
     } finally {
       if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = 'Trimite felicitarea'; }
+      turnstileToken = '';
+      if (window.turnstile && wishWidgetId !== undefined) {
+        try { window.turnstile.reset(wishWidgetId); } catch {}
+      }
     }
   });
 
@@ -2926,6 +3523,293 @@ a { color: inherit; text-decoration: none; }
       } catch {}
     }
     document.getElementById('distribuie')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // ---------- Self-Contained ISO/IEC 18004 QR Code Generator (Version 2-M / 3-M) ----------
+  function createQrMatrix(text) {
+    const bytes = Array.from(new TextEncoder().encode(text));
+    // Version table: [version, size, totalDataBytes, ecBytes, alignPos]
+    const specs = [
+      { v: 2, size: 25, dataLen: 28, ecLen: 16, align: [18] },
+      { v: 3, size: 29, dataLen: 44, ecLen: 26, align: [22] }
+    ];
+    const spec = specs.find((s) => bytes.length + 2 <= s.dataLen) || specs[specs.length - 1];
+    const n = spec.size;
+
+    // Build bit stream: Byte mode (0100) + 8-bit length + bytes + terminator + pads
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(4, 4);
+    pushBits(Math.min(bytes.length, spec.dataLen - 2), 8);
+    for (let i = 0; i < Math.min(bytes.length, spec.dataLen - 2); i++) pushBits(bytes[i], 8);
+    const maxDataBits = spec.dataLen * 8;
+    pushBits(0, Math.min(4, maxDataBits - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    const padBytes = [0xec, 0x11];
+    let pi = 0;
+    while (bits.length < maxDataBits) { pushBits(padBytes[pi % 2], 8); pi++; }
+
+    const dataCW = [];
+    for (let i = 0; i < spec.dataLen; i++) {
+      let b = 0;
+      for (let k = 0; k < 8; k++) b = (b << 1) | bits[i * 8 + k];
+      dataCW.push(b);
+    }
+
+    // GF(256) arithmetic (primitive poly 0x11d)
+    const exp = new Uint8Array(512);
+    const log = new Uint8Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      exp[i] = x;
+      log[x] = i;
+      x = (x << 1) ^ (x & 0x80 ? 0x11d : 0);
+    }
+    for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+    const gfMul = (a, b) => (a && b ? exp[log[a] + log[b]] : 0);
+
+    // Generator polynomial of degree spec.ecLen
+    let gen = [1];
+    for (let i = 0; i < spec.ecLen; i++) {
+      const next = new Array(gen.length + 1).fill(0);
+      for (let j = 0; j < gen.length; j++) {
+        next[j] ^= gen[j];
+        next[j + 1] ^= gfMul(gen[j], exp[i]);
+      }
+      gen = next;
+    }
+
+    const ecCW = new Array(spec.ecLen).fill(0);
+    for (const d of dataCW) {
+      const factor = d ^ ecCW[0];
+      ecCW.shift();
+      ecCW.push(0);
+      if (factor) {
+        for (let i = 0; i < spec.ecLen; i++) ecCW[i] ^= gfMul(gen[i + 1], factor);
+      }
+    }
+
+    const allBits = [];
+    for (const c of [...dataCW, ...ecCW]) {
+      for (let i = 7; i >= 0; i--) allBits.push((c >> i) & 1);
+    }
+    while (allBits.length < spec.dataLen * 8 + spec.ecLen * 8 + 7) allBits.push(0);
+
+    const grid = Array.from({ length: n }, () => new Int8Array(n).fill(-1));
+    const reserved = Array.from({ length: n }, () => new Uint8Array(n));
+    const setMod = (r, c, v, isFn = true) => {
+      if (r >= 0 && r < n && c >= 0 && c < n) {
+        grid[r][c] = v ? 1 : 0;
+        if (isFn) reserved[r][c] = 1;
+      }
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const dark = inBox && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setMod(r0 + dr, c0 + dc, dark ? 1 : 0);
+        }
+      }
+    };
+    drawFinder(0, 0);
+    drawFinder(0, n - 7);
+    drawFinder(n - 7, 0);
+
+    for (let i = 8; i < n - 8; i++) {
+      setMod(6, i, i % 2 === 0 ? 1 : 0);
+      setMod(i, 6, i % 2 === 0 ? 1 : 0);
+    }
+
+    for (const ar of [6, ...spec.align]) {
+      for (const ac of [6, ...spec.align]) {
+        if (reserved[ar][ac]) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+            setMod(ar + dr, ac + dc, dark ? 1 : 0);
+          }
+        }
+      }
+    }
+
+    // Reserve format strips + dark module
+    for (let i = 0; i < 9; i++) {
+      if (i !== 6) { reserved[8][i] = 1; reserved[i][8] = 1; }
+    }
+    for (let i = 0; i < 8; i++) {
+      reserved[8][n - 1 - i] = 1;
+      reserved[n - 1 - i][8] = 1;
+    }
+    setMod(n - 8, 8, 1);
+
+    // Place bits in zigzag
+    let bitIdx = 0;
+    let upward = true;
+    for (let col = n - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let i = 0; i < n; i++) {
+        const r = upward ? n - 1 - i : i;
+        for (const dc of [0, -1]) {
+          const c = col + dc;
+          if (!reserved[r][c]) {
+            grid[r][c] = allBits[bitIdx++] || 0;
+          }
+        }
+      }
+      upward = !upward;
+    }
+
+    // Evaluate masks 0..7 + choose lowest penalty
+    const formatBch = (mask) => {
+      // EC Level M = 0 (00 in 2-bit format: [00][mask])
+      let d = mask << 10;
+      for (let i = 4; i >= 0; i--) {
+        if (d & (1 << (i + 10))) d ^= 0x537 << i;
+      }
+      return ((mask << 10) | d) ^ 0x5412;
+    };
+
+    const maskFns = [
+      (r, c) => (r + c) % 2 === 0,
+      (r) => r % 2 === 0,
+      (r, c) => c % 3 === 0,
+      (r, c) => (r + c) % 3 === 0,
+      (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+      (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+      (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+      (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+    ];
+
+    let bestGrid = null;
+    let bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      const g2 = grid.map((row, r) => row.map((val, c) => (!reserved[r][c] && maskFns[m](r, c) ? val ^ 1 : val)));
+      const fmt = formatBch(m);
+      for (let i = 0; i <= 5; i++) { const b = (fmt >> (14 - i)) & 1; g2[8][i] = b; g2[n - 1 - i][8] = b; }
+      g2[8][7] = (fmt >> 8) & 1; g2[8][8] = (fmt >> 7) & 1; g2[7][8] = (fmt >> 6) & 1;
+      for (let i = 9; i < 15; i++) g2[14 - i][8] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 8; i++) g2[8][n - 8 + i] = (fmt >> (7 - i)) & 1;
+      g2[n - 7][8] = (fmt >> 8) & 1;
+
+      // Penalty heuristic: runs + 2x2 blocks + balance
+      let score = 0;
+      let darkCount = 0;
+      for (let r = 0; r < n; r++) {
+        let runR = 1, runC = 1;
+        for (let c = 0; c < n; c++) {
+          if (g2[r][c]) darkCount++;
+          if (c > 0) {
+            if (g2[r][c] === g2[r][c - 1]) runR++;
+            else { if (runR >= 5) score += 3 + (runR - 5); runR = 1; }
+            if (g2[c][r] === g2[c - 1][r]) runC++;
+            else { if (runC >= 5) score += 3 + (runC - 5); runC = 1; }
+          }
+          if (r > 0 && c > 0) {
+            const sum = g2[r][c] + g2[r - 1][c] + g2[r][c - 1] + g2[r - 1][c - 1];
+            if (sum === 0 || sum === 4) score += 3;
+          }
+        }
+        if (runR >= 5) score += 3 + (runR - 5);
+        if (runC >= 5) score += 3 + (runC - 5);
+      }
+      score += Math.abs(Math.round((darkCount * 100) / (n * n)) - 50) * 2;
+      if (score < bestScore) { bestScore = score; bestGrid = g2; }
+    }
+    return bestGrid;
+  }
+
+  const qrModal = document.getElementById('qrModal');
+  const openQrBtn = document.getElementById('openQrBtn');
+  const closeQrBtn = document.getElementById('closeQrBtn');
+  const downloadQrBtn = document.getElementById('downloadQrBtn');
+  const qrCanvas = document.getElementById('qrPosterCanvas');
+
+  function drawQrPoster() {
+    if (!qrCanvas) return;
+    const c = qrCanvas.getContext('2d');
+    const w = qrCanvas.width;
+    const h = qrCanvas.height;
+
+    const grad = c.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#faf6f2');
+    grad.addColorStop(1, '#f9edf1');
+    c.fillStyle = grad;
+    c.fillRect(0, 0, w, h);
+
+    c.strokeStyle = 'rgba(185, 132, 59, 0.55)';
+    c.lineWidth = 3;
+    c.strokeRect(22, 22, w - 44, h - 44);
+
+    c.fillStyle = '#ad345b';
+    c.textAlign = 'center';
+    c.font = '700 20px "Plus Jakarta Sans", sans-serif';
+    c.fillText('INVITAȚIE LA ALBUMUL & URĂRILE KAMELIEI', w / 2, 76);
+
+    c.fillStyle = '#27142b';
+    c.font = 'italic 700 44px Georgia, serif';
+    c.fillText('Kamelia', w / 2, 132);
+
+    const qrTarget = 'https://kamelia.md/';
+    const matrix = createQrMatrix(qrTarget);
+    const n = matrix.length;
+    const qrBox = 440;
+    const pad = 28;
+    const cell = (qrBox - pad * 2) / n;
+    const qx = (w - qrBox) / 2;
+    const qy = 170;
+
+    c.fillStyle = '#ffffff';
+    c.beginPath();
+    c.roundRect(qx, qy, qrBox, qrBox, 24);
+    c.fill();
+    c.strokeStyle = 'rgba(185, 132, 59, 0.45)';
+    c.lineWidth = 2;
+    c.stroke();
+
+    c.fillStyle = '#27142b';
+    for (let r = 0; r < n; r++) {
+      for (let col = 0; col < n; col++) {
+        if (matrix[r][col]) {
+          c.fillRect(qx + pad + col * cell, qy + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+    }
+
+    c.fillStyle = '#614866';
+    c.font = '600 22px "Plus Jakarta Sans", sans-serif';
+    c.fillText('Scanează cu camera telefonului', w / 2, 668);
+
+    c.fillStyle = '#d53f77';
+    c.font = '700 28px Georgia, serif';
+    c.fillText('kamelia.md', w / 2, 712);
+  }
+
+  function openQrModal() {
+    drawQrPoster();
+    qrModal?.classList.add('is-open');
+    qrModal?.setAttribute('aria-hidden', 'false');
+    closeQrBtn?.focus();
+  }
+  function closeQrModal() {
+    qrModal?.classList.remove('is-open');
+    qrModal?.setAttribute('aria-hidden', 'true');
+  }
+
+  openQrBtn?.addEventListener('click', openQrModal);
+  closeQrBtn?.addEventListener('click', closeQrModal);
+  qrModal?.addEventListener('click', (e) => { if (e.target === qrModal) closeQrModal(); });
+  downloadQrBtn?.addEventListener('click', () => {
+    if (!qrCanvas) return;
+    const a = document.createElement('a');
+    a.href = qrCanvas.toDataURL('image/png');
+    a.download = 'kamelia-md-qr-invitatie.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   });
 
   // ---------- Active Nav Tracking ----------

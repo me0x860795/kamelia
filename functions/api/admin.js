@@ -70,17 +70,31 @@ export async function onRequestGet(context) {
       )
       .all();
 
+    const { results: photoRows } = await db
+      .prepare(
+        `SELECT id, album, caption, alt, orientation, created_at
+         FROM site_photos
+         ORDER BY id DESC`
+      )
+      .all();
+
     const rows = results || [];
     const pending = rows.filter((r) => Number(r.approved) === 0);
     const approved = rows.filter((r) => Number(r.approved) === 1);
+    const photos = (photoRows || []).map((p) => ({
+      ...p,
+      src: `api/media?id=${p.id}`
+    }));
 
     return jsonNoStore({
       configured: true,
       pending,
       approved,
+      photos,
       stats: {
         pendingCount: pending.length,
-        approvedCount: approved.length
+        approvedCount: approved.length,
+        uploadedPhotosCount: photos.length
       }
     });
   } catch {
@@ -111,6 +125,45 @@ export async function onRequestPost(context) {
       return jsonNoStore({ success: true });
     }
 
+    if (action === "upload_photo") {
+      const rawAlbum = typeof body?.album === "string" ? body.album.trim().toLowerCase() : "noi";
+      const album = /^[a-z0-9_-]{1,32}$/.test(rawAlbum) ? rawAlbum : "noi";
+      const caption = typeof body?.caption === "string" ? body.caption.trim().slice(0, 120) : "";
+      const orientation = body?.orientation === "landscape" ? "landscape" : "portrait";
+      const dataUrl = typeof body?.dataUrl === "string" ? body.dataUrl.trim() : "";
+
+      if (!caption) {
+        return jsonNoStore({ error: "Te rugăm să scrii o descriere pentru fotografie." }, 400);
+      }
+
+      const dataMatch = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl);
+      if (!dataMatch || dataUrl.length > 480000) {
+        return jsonNoStore({ error: "Imagine invalidă sau prea mare (maxim ~350 KB optimizat)." }, 400);
+      }
+
+      const mime = dataMatch[1];
+      const alt = `Kamelia — ${caption}`;
+      const insertRes = await db
+        .prepare(
+          `INSERT INTO site_photos (album, caption, alt, orientation, position, mime, data_url)
+           VALUES (?1, ?2, ?3, ?4, 'center 20%', ?5, ?6)`
+        )
+        .bind(album, caption, alt, orientation, mime, dataUrl)
+        .run();
+
+      const photoId = insertRes?.meta?.last_row_id || null;
+      return jsonNoStore({
+        success: true,
+        photo: {
+          id: photoId,
+          src: photoId ? `api/media?id=${photoId}` : null,
+          album,
+          caption,
+          orientation
+        }
+      });
+    }
+
     if (!Number.isInteger(id) || id <= 0) {
       return jsonNoStore({ error: "ID invalid" }, 400);
     }
@@ -121,6 +174,9 @@ export async function onRequestPost(context) {
       await db.prepare("UPDATE wishes SET approved = 0 WHERE id = ?1").bind(id).run();
     } else if (action === "delete") {
       await db.prepare("DELETE FROM wishes WHERE id = ?1").bind(id).run();
+    } else if (action === "delete_photo") {
+      await db.prepare("DELETE FROM site_photos WHERE id = ?1").bind(id).run();
+      await db.prepare("DELETE FROM photo_likes WHERE photo_src = ?1").bind(`api/media?id=${id}`).run();
     } else {
       return jsonNoStore({ error: "Acțiune necunoscută" }, 400);
     }

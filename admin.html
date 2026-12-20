@@ -200,6 +200,62 @@
       padding-top: 6px;
       border-top: 1px dashed var(--border);
     }
+    .upload-box {
+      background: #fff;
+      border: 1.5px dashed rgba(213, 63, 119, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 15px;
+      background: #fffdfb;
+      color: var(--ink);
+    }
+    .photo-admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .photo-admin-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .photo-admin-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #fff4f9;
+    }
+    .photo-admin-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+    .photo-admin-meta strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.94rem;
+      margin-top: 2px;
+    }
+    .notice--success { background: var(--green-bg); color: var(--green); border: 1px solid rgba(22, 121, 76, 0.25); }
     .setup-steps {
       margin-top: 12px;
       padding-left: 20px;
@@ -252,6 +308,7 @@
         <div class="tab-group">
           <button type="button" class="tab is-active" id="tabPending">În așteptare (<span id="pendingCount">0</span>)</button>
           <button type="button" class="tab" id="tabApproved">Publicate (<span id="approvedCount">0</span>)</button>
+          <button type="button" class="tab" id="tabPhotos">📸 Fotografii (<span id="photosCount">0</span>)</button>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn--approve hidden" id="approveAllBtn">✓ Confirmă toate</button>
@@ -261,6 +318,26 @@
 
       <div id="panelNotice" class="notice"></div>
       <div id="listContainer" class="wish-list"></div>
+
+      <div id="photosSection" class="hidden">
+        <form id="photoUploadForm" class="upload-box">
+          <strong>Încarcă fotografii noi direct de pe telefon sau PC</strong>
+          <p class="muted" style="font-size:0.86rem;">Pozele sunt redimensionate și optimizate automat în browser înainte de salvare, astfel încât să apară rapid în albumele de pe site.</p>
+          <div class="upload-grid">
+            <input type="file" id="photoFileInput" class="field-input" accept="image/*" multiple required>
+            <select id="photoAlbumSelect" class="field-select" aria-label="Alege albumul">
+              <option value="noi">Momente noi</option>
+              <option value="sarbatori">Sărbători &amp; Iarnă</option>
+              <option value="aniversari">Aniversări &amp; Ținute</option>
+              <option value="natura">Copilărie &amp; Tradiții</option>
+              <option value="familie">Momente în Familie</option>
+            </select>
+            <input type="text" id="photoCaptionInput" class="field-input" maxlength="100" placeholder="Titlu / descriere (opțional dacă selectezi mai multe)">
+          </div>
+          <button type="submit" class="btn btn--primary" id="uploadPhotoBtn">📤 Încarcă în album</button>
+        </form>
+        <div id="adminPhotoGrid" class="photo-admin-grid"></div>
+      </div>
     </section>
   </div>
 
@@ -279,11 +356,20 @@
       const approvedCountEl = document.getElementById('approvedCount');
       const tabPending = document.getElementById('tabPending');
       const tabApproved = document.getElementById('tabApproved');
+      const tabPhotos = document.getElementById('tabPhotos');
+      const photosCountEl = document.getElementById('photosCount');
+      const photosSection = document.getElementById('photosSection');
+      const photoUploadForm = document.getElementById('photoUploadForm');
+      const photoFileInput = document.getElementById('photoFileInput');
+      const photoAlbumSelect = document.getElementById('photoAlbumSelect');
+      const photoCaptionInput = document.getElementById('photoCaptionInput');
+      const uploadPhotoBtn = document.getElementById('uploadPhotoBtn');
+      const adminPhotoGrid = document.getElementById('adminPhotoGrid');
       const approveAllBtn = document.getElementById('approveAllBtn');
       const logoutBtn = document.getElementById('logoutBtn');
 
       let activeTab = 'pending';
-      let currentData = { pending: [], approved: [] };
+      let currentData = { pending: [], approved: [], photos: [] };
 
       function getToken() {
         return sessionStorage.getItem(STORAGE_KEY) || '';
@@ -309,12 +395,45 @@
         el.className = `notice is-visible notice--${type}`;
       }
 
+      function renderPhotos() {
+        const photos = currentData.photos || [];
+        if (photosCountEl) photosCountEl.textContent = photos.length;
+        if (!adminPhotoGrid) return;
+        if (!photos.length) {
+          adminPhotoGrid.innerHTML = '<p class="muted">Nu ai încă fotografii încărcate din panou. Cele din GitHub apar normal pe site.</p>';
+          return;
+        }
+        adminPhotoGrid.innerHTML = photos.map((p) => `
+          <article class="photo-admin-card">
+            <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption)}" loading="lazy">
+            <div class="photo-admin-meta">
+              <span>Album: ${escapeHtml(p.album || 'noi')}</span>
+              <strong>${escapeHtml(p.caption || 'Amintire')}</strong>
+            </div>
+            <button type="button" class="btn btn--delete" data-action="delete_photo" data-id="${p.id}">🗑️ Șterge</button>
+          </article>
+        `).join('');
+        adminPhotoGrid.querySelectorAll('[data-action="delete_photo"]').forEach((btn) => {
+          btn.addEventListener('click', () => handleAction('delete_photo', Number(btn.dataset.id), btn));
+        });
+      }
+
       function renderList() {
-        const items = activeTab === 'pending' ? currentData.pending : currentData.approved;
         pendingCountEl.textContent = currentData.pending.length;
         approvedCountEl.textContent = currentData.approved.length;
+        if (photosCountEl) photosCountEl.textContent = (currentData.photos || []).length;
+
+        const isPhotos = activeTab === 'photos';
+        listContainer.classList.toggle('hidden', isPhotos);
+        photosSection?.classList.toggle('hidden', !isPhotos);
         approveAllBtn.classList.toggle('hidden', activeTab !== 'pending' || currentData.pending.length === 0);
 
+        if (isPhotos) {
+          renderPhotos();
+          return;
+        }
+
+        const items = activeTab === 'pending' ? currentData.pending : currentData.approved;
         if (!items.length) {
           listContainer.innerHTML = activeTab === 'pending'
             ? '<p class="muted">Nu există felicitări în așteptare acum. 🌸</p>'
@@ -363,7 +482,8 @@
 
         currentData = {
           pending: Array.isArray(data.pending) ? data.pending : [],
-          approved: Array.isArray(data.approved) ? data.approved : []
+          approved: Array.isArray(data.approved) ? data.approved : [],
+          photos: Array.isArray(data.photos) ? data.photos : []
         };
         loginCard.classList.add('hidden');
         panelCard.classList.remove('hidden');
@@ -372,7 +492,7 @@
       }
 
       async function handleAction(action, id, btn) {
-        if (action === 'delete' && !confirm('Sigur dorești să ștergi această felicitare?')) return;
+        if ((action === 'delete' || action === 'delete_photo') && !confirm('Sigur dorești să ștergi acest element?')) return;
         const token = getToken();
         if (btn) btn.disabled = true;
 
@@ -402,18 +522,108 @@
         await loadAdminData(secret);
       });
 
-      tabPending.addEventListener('click', () => {
-        activeTab = 'pending';
-        tabPending.classList.add('is-active');
-        tabApproved.classList.remove('is-active');
+      function switchTab(next) {
+        activeTab = next;
+        tabPending.classList.toggle('is-active', next === 'pending');
+        tabApproved.classList.toggle('is-active', next === 'approved');
+        tabPhotos?.classList.toggle('is-active', next === 'photos');
         renderList();
-      });
+      }
 
-      tabApproved.addEventListener('click', () => {
-        activeTab = 'approved';
-        tabApproved.classList.add('is-active');
-        tabPending.classList.remove('is-active');
-        renderList();
+      tabPending.addEventListener('click', () => switchTab('pending'));
+      tabApproved.addEventListener('click', () => switchTab('approved'));
+      tabPhotos?.addEventListener('click', () => switchTab('photos'));
+
+      async function compressImageForUpload(file) {
+        let bmp = null;
+        let objUrl = null;
+        try {
+          let w = 0, h = 0, drawSource = null;
+          if (typeof createImageBitmap === 'function') {
+            bmp = await createImageBitmap(file);
+            w = bmp.width;
+            h = bmp.height;
+            drawSource = bmp;
+          } else {
+            objUrl = URL.createObjectURL(file);
+            const img = await new Promise((resolve, reject) => {
+              const el = new Image();
+              el.onload = () => resolve(el);
+              el.onerror = reject;
+              el.src = objUrl;
+            });
+            w = img.naturalWidth;
+            h = img.naturalHeight;
+            drawSource = img;
+          }
+
+          const maxEdge = 1200;
+          const scale = Math.min(1, maxEdge / Math.max(w, h));
+          const nw = Math.max(1, Math.round(w * scale));
+          const nh = Math.max(1, Math.round(h * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = nw;
+          canvas.height = nh;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(drawSource, 0, 0, nw, nh);
+
+          const orientation = w > h * 1.1 ? 'landscape' : 'portrait';
+          for (const mime of ['image/webp', 'image/jpeg']) {
+            for (const q of [0.84, 0.74, 0.62, 0.5]) {
+              const dataUrl = canvas.toDataURL(mime, q);
+              if (dataUrl.startsWith(`data:${mime};base64,`) && dataUrl.length <= 420000) {
+                return { dataUrl, orientation };
+              }
+            }
+          }
+          throw new Error('Imaginea este prea mare chiar și după compresie.');
+        } finally {
+          if (bmp && typeof bmp.close === 'function') bmp.close();
+          if (objUrl) URL.revokeObjectURL(objUrl);
+        }
+      }
+
+      photoUploadForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const files = Array.from(photoFileInput?.files || []);
+        if (!files.length) return;
+        const token = getToken();
+        const album = photoAlbumSelect?.value || 'noi';
+        const baseCaption = photoCaptionInput?.value.trim() || '';
+        const origLabel = uploadPhotoBtn.textContent;
+        uploadPhotoBtn.disabled = true;
+        panelNotice.className = 'notice';
+
+        try {
+          for (let i = 0; i < files.length; i++) {
+            uploadPhotoBtn.textContent = `Se optimizează și încarcă ${i + 1} / ${files.length}...`;
+            const { dataUrl, orientation } = await compressImageForUpload(files[i]);
+            const fallbackName = files[i].name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+            const caption = baseCaption
+              ? (files.length > 1 ? `${baseCaption} (${i + 1})` : baseCaption)
+              : (/^(img|pxl|dsc|photo|wa)/i.test(fallbackName) || !fallbackName ? `Moment nou cu Kamelia #${i + 1}` : fallbackName);
+
+            const res = await fetch('/api/admin', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${token}`
+              },
+              body: JSON.stringify({ action: 'upload_photo', album, caption, orientation, dataUrl })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || 'Eroare la încărcare');
+          }
+          if (photoFileInput) photoFileInput.value = '';
+          if (photoCaptionInput) photoCaptionInput.value = '';
+          showNotice(panelNotice, `✓ ${files.length === 1 ? 'Fotografia a fost adăugată' : `${files.length} fotografii au fost adăugate`} în album!`, 'success');
+          await loadAdminData(token);
+        } catch (err) {
+          showNotice(panelNotice, err?.message || 'Nu am putut încărca fotografia.', 'error');
+        } finally {
+          uploadPhotoBtn.disabled = false;
+          uploadPhotoBtn.textContent = origLabel;
+        }
       });
 
       approveAllBtn.addEventListener('click', () => handleAction('approve_all', 0, approveAllBtn));
