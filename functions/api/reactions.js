@@ -42,7 +42,7 @@ export async function onRequestPost(context) {
   }
 
   const target = typeof body?.target === "string" ? body.target.trim() : "";
-  if (!target.startsWith("images/") || target.length > 200) {
+  if (!/^images\/[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(target) || target.includes("..") || target.length > 200) {
     return Response.json({ error: "Fotografie invalidă" }, { status: 400 });
   }
 

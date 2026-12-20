@@ -10,6 +10,14 @@ async function verifySecret(provided, expected) {
   return crypto.subtle.timingSafeEqual(providedHash, expectedHash);
 }
 
+/** Return a JSON response with Cache-Control: no-store so admin secrets and moderation data are never cached. */
+function jsonNoStore(data, status = 200) {
+  return Response.json(data, {
+    status,
+    headers: { "Cache-Control": "no-store" }
+  });
+}
+
 function extractToken(request) {
   const auth = request.headers.get("Authorization") || "";
   if (auth.startsWith("Bearer ")) {
@@ -19,26 +27,28 @@ function extractToken(request) {
 }
 
 async function authorize(context) {
-  const expected = context.env.ADMIN_SECRET;
+  const rawExpected = context.env.ADMIN_SECRET;
+  const expected = rawExpected !== undefined && rawExpected !== null ? String(rawExpected).trim() : "";
   if (!expected) {
     return {
       ok: false,
-      response: Response.json(
+      response: jsonNoStore(
         {
           configured: false,
           error: "Variabila ADMIN_SECRET nu este setată încă în Cloudflare Pages."
         },
-        { status: 503 }
+        503
       )
     };
   }
 
   const provided = extractToken(context.request);
-  const valid = await verifySecret(provided, String(expected));
+  const valid = await verifySecret(provided, expected);
   if (!valid) {
+    await new Promise((r) => setTimeout(r, 450));
     return {
       ok: false,
-      response: Response.json({ configured: true, error: "Parolă incorectă." }, { status: 401 })
+      response: jsonNoStore({ configured: true, error: "Parolă incorectă." }, 401)
     };
   }
 
@@ -64,7 +74,7 @@ export async function onRequestGet(context) {
     const pending = rows.filter((r) => Number(r.approved) === 0);
     const approved = rows.filter((r) => Number(r.approved) === 1);
 
-    return Response.json({
+    return jsonNoStore({
       configured: true,
       pending,
       approved,
@@ -74,7 +84,7 @@ export async function onRequestGet(context) {
       }
     });
   } catch {
-    return Response.json({ error: "Eroare la citirea bazei de date" }, { status: 500 });
+    return jsonNoStore({ error: "Eroare la citirea bazei de date" }, 500);
   }
 }
 
@@ -87,7 +97,7 @@ export async function onRequestPost(context) {
   try {
     body = await context.request.json();
   } catch {
-    return Response.json({ error: "Date JSON invalide" }, { status: 400 });
+    return jsonNoStore({ error: "Date JSON invalide" }, 400);
   }
 
   const action = body?.action;
@@ -98,11 +108,11 @@ export async function onRequestPost(context) {
 
     if (action === "approve_all") {
       await db.prepare("UPDATE wishes SET approved = 1 WHERE COALESCE(approved, 1) = 0").run();
-      return Response.json({ success: true });
+      return jsonNoStore({ success: true });
     }
 
     if (!Number.isInteger(id) || id <= 0) {
-      return Response.json({ error: "ID invalid" }, { status: 400 });
+      return jsonNoStore({ error: "ID invalid" }, 400);
     }
 
     if (action === "approve") {
@@ -112,11 +122,11 @@ export async function onRequestPost(context) {
     } else if (action === "delete") {
       await db.prepare("DELETE FROM wishes WHERE id = ?1").bind(id).run();
     } else {
-      return Response.json({ error: "Acțiune necunoscută" }, { status: 400 });
+      return jsonNoStore({ error: "Acțiune necunoscută" }, 400);
     }
 
-    return Response.json({ success: true });
+    return jsonNoStore({ success: true });
   } catch {
-    return Response.json({ error: "Eroare la actualizarea felicitării" }, { status: 500 });
+    return jsonNoStore({ error: "Eroare la actualizarea felicitării" }, 500);
   }
 }
