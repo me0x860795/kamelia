@@ -203,6 +203,130 @@ a { color: inherit; text-decoration: none; }
 .icon-pill--accent { background: linear-gradient(135deg, var(--rose), var(--rose-bright)); border-color: transparent; color: #fff; box-shadow: 0 8px 18px rgba(173, 52, 91, 0.24); }
 .mobile-dock { display: none; }
 
+/* ---------- Fairy-Lights Garland & Above-the-Fold New Year Live Strip ---------- */
+.fairy-garland {
+  position: relative;
+  max-width: 1180px;
+  margin: 10px auto 6px;
+  padding-inline: 24px;
+  height: 26px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+  overflow: hidden;
+}
+.fairy-garland::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 4px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 136, 68, 0.45), rgba(173, 52, 91, 0.35), rgba(184, 136, 68, 0.45), transparent);
+}
+.fairy-bulb {
+  position: relative;
+  width: 9px;
+  height: 12px;
+  border-radius: 50% 50% 45% 45%;
+  margin-top: 6px;
+  animation: twinkleBulb 2.4s ease-in-out infinite alternate;
+}
+.fairy-bulb::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 2.5px;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background: #8a6430;
+}
+.fairy-bulb--gold {
+  background: #ffe08a;
+  box-shadow: 0 0 12px 3px rgba(246, 198, 101, 0.72);
+}
+.fairy-bulb--rose {
+  background: #ffbdd3;
+  box-shadow: 0 0 12px 3px rgba(226, 118, 155, 0.65);
+}
+.fairy-bulb--ice {
+  background: #e2efff;
+  box-shadow: 0 0 12px 3px rgba(145, 184, 240, 0.7);
+}
+@keyframes twinkleBulb {
+  0% { opacity: 0.42; transform: scale(0.88); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+.hero-ny-strip {
+  max-width: 1180px;
+  margin: 4px auto 10px;
+  padding-inline: clamp(16px, 3.5vw, 36px);
+}
+.hero-ny-inner {
+  background: linear-gradient(135deg, #241129 0%, #3d1b44 55%, #512144 100%);
+  color: #fffaf4;
+  border: 1px solid rgba(228, 190, 123, 0.45);
+  border-radius: var(--radius-pill);
+  padding: 9px 12px 9px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  box-shadow: 0 14px 34px rgba(36, 17, 41, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.hero-ny-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #f6d58f;
+}
+.hero-ny-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.hero-ny-live span {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(246, 213, 143, 0.3);
+  padding: 3px 9px;
+  border-radius: 10px;
+  color: #ffe8b3;
+}
+.hero-ny-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-ny-btn {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(246, 213, 143, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fffaf4;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+.hero-ny-btn:hover { background: rgba(246, 213, 143, 0.25); transform: translateY(-1px); }
+.hero-ny-btn--gold {
+  background: linear-gradient(135deg, #d4aa67, #b88844);
+  color: #211026;
+  border-color: transparent;
+}
+
 /* ---------- Editorial Ribbon ---------- */
 .editorial-ribbon {
   display: flex;
@@ -559,15 +683,37 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Winter Holidays & New Year Countdown / Jan 1 Celebration ---------- */
 .winter-card {
-  background: linear-gradient(135deg, rgba(255, 253, 250, 0.92), rgba(246, 248, 253, 0.92));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--hairline-gold);
+  background: linear-gradient(135deg, #211026 0%, #3a1a42 52%, #502145 100%);
+  color: #fffaf4;
+  border: 1px solid rgba(228, 190, 123, 0.48);
   border-radius: var(--radius-lg);
-  padding: clamp(22px, 3.8vw, 38px);
-  box-shadow: var(--shadow-md);
+  padding: clamp(24px, 4vw, 42px);
+  box-shadow: 0 26px 64px rgba(36, 17, 41, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   position: relative;
   overflow: hidden;
+}
+.night-sky-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.night-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffe8ad;
+  box-shadow: 0 0 8px 1px rgba(255, 232, 173, 0.75);
+  animation: starTwinkle 2.8s ease-in-out infinite alternate;
+}
+@keyframes starTwinkle {
+  0% { opacity: 0.25; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1.25); }
+}
+.winter-header,
+.winter-grid,
+.ny-greeting-box {
+  position: relative;
+  z-index: 1;
 }
 .winter-header {
   display: flex;
@@ -575,25 +721,30 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
-.winter-header .section-kicker { margin-bottom: 0; }
+.winter-header .section-kicker {
+  margin-bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(246, 213, 143, 0.4);
+  color: #f6d58f;
+}
 .winter-preview-btn {
-  padding: 6px 13px;
+  padding: 7px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--hairline-gold);
-  background: rgba(255, 253, 250, 0.95);
-  color: var(--ink-muted);
-  font-size: 0.76rem;
+  border: 1px solid rgba(246, 213, 143, 0.42);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffe8b3;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 .winter-preview-btn:hover,
 .winter-preview-btn[aria-pressed="true"] {
-  background: var(--gold-tint);
-  color: var(--ink);
-  border-color: var(--gold);
+  background: #e4be7b;
+  color: #211026;
+  border-color: #e4be7b;
 }
 .winter-grid {
   display: grid;
@@ -603,29 +754,34 @@ a { color: inherit; text-decoration: none; }
 }
 .winter-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   font-weight: 600;
   line-height: 1.12;
-  color: var(--ink);
+  color: #fffaf4;
   margin-bottom: 10px;
 }
-.winter-year { font-style: italic; color: var(--rose); }
-.winter-text { font-size: 0.94rem; color: var(--ink-muted); margin-bottom: 18px; }
+.winter-year { font-style: italic; color: #f6d58f; }
+.winter-text { font-size: 0.95rem; color: rgba(255, 245, 236, 0.84); margin-bottom: 18px; }
 .winter-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .ny-timer-box {
-  background: rgba(255, 253, 250, 0.88);
-  border: 1px solid var(--hairline-gold);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(246, 213, 143, 0.35);
   border-radius: 22px;
-  padding: 18px;
+  padding: 20px;
   text-align: center;
 }
-.ny-timer-caption { font-size: 0.82rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
-.ny-tile { background: linear-gradient(160deg, #fffefb, #fbf5ea); }
-.ny-tile .num { color: var(--ink); }
+.ny-timer-caption { font-size: 0.8rem; font-weight: 700; color: #f6d58f; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+.ny-tile {
+  background: rgba(255, 253, 250, 0.12);
+  border-color: rgba(246, 213, 143, 0.35);
+}
+.ny-tile .num { color: #fff6df; }
+.ny-tile .unit { color: #f6d58f; }
 
 .ny-greeting-box {
   text-align: center;
-  padding: 18px 12px 10px;
+  padding: 20px 12px 10px;
 }
 .ny-greeting-badge {
   display: inline-flex;
@@ -633,25 +789,25 @@ a { color: inherit; text-decoration: none; }
   gap: 6px;
   padding: 6px 16px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--gold-tint), var(--rose-tint));
-  border: 1px solid var(--hairline-gold);
+  background: rgba(246, 213, 143, 0.18);
+  border: 1px solid rgba(246, 213, 143, 0.5);
   font-weight: 700;
   font-size: 0.86rem;
-  color: var(--rose-deep);
-  margin-bottom: 12px;
+  color: #ffe8b3;
+  margin-bottom: 14px;
 }
 .ny-greeting-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+  font-size: clamp(2.25rem, 4.8vw, 3.35rem);
   font-weight: 600;
-  color: var(--rose-deep);
-  margin-bottom: 10px;
+  color: #fff6df;
+  margin-bottom: 12px;
 }
 .ny-greeting-text {
-  font-size: 1.04rem;
-  color: var(--ink-muted);
+  font-size: 1.05rem;
+  color: rgba(255, 245, 236, 0.9);
   max-width: 52ch;
-  margin: 0 auto 20px;
+  margin: 0 auto 22px;
 }
 
 /* ---------- Facebook Reel Video Showcase ---------- */
@@ -777,6 +933,7 @@ a { color: inherit; text-decoration: none; }
   .celebration-divider { display: none; }
   .timer-label { justify-content: center; }
   .timer-tile { padding: 10px 4px; border-radius: 14px; }
+  .hero-ny-inner { border-radius: 22px; justify-content: center; text-align: center; padding: 12px; }
   .hero-actions .btn { width: 100%; }
   .polaroid-caption { font-size: 1.08rem; padding: 11px 4px 2px; }
   .polaroid-hint { font-size: 0.72rem; padding: 3px 9px; }
@@ -855,6 +1012,24 @@ a { color: inherit; text-decoration: none; }
         </div>
       </nav>
     </header>
+
+    <div class="fairy-garland" id="fairyGarland" aria-hidden="true"></div>
+
+    <div class="hero-ny-strip hidden" id="heroNyStrip">
+      <div class="hero-ny-inner">
+        <div class="hero-ny-badge" id="heroNyBadge">❄️ Sărbători de Iarnă • Anul Nou 2027</div>
+        <div class="hero-ny-live" id="heroNyLive">
+          <span id="stripDays">11z</span>
+          <span id="stripHours">00h</span>
+          <span id="stripMinutes">00m</span>
+          <span id="stripSeconds">00s</span>
+        </div>
+        <div class="hero-ny-actions">
+          <button type="button" class="hero-ny-btn hero-ny-btn--gold" id="stripFireworksBtn">🎆 Artificii</button>
+          <a href="#revelion" class="hero-ny-btn">Secțiunea Anul Nou ↓</a>
+        </div>
+      </div>
+    </div>
 
     <div class="editorial-ribbon" aria-hidden="true">
       <span>◆</span>
@@ -1012,6 +1187,7 @@ a { color: inherit; text-decoration: none; }
       <section class="section winter-section" id="revelion">
         <div class="wrap">
           <div class="winter-card reveal" id="winterCard">
+            <div class="night-sky-stars" id="nightSkyStars" aria-hidden="true"></div>
             <div class="winter-header">
               <span class="section-kicker winter-kicker">
                 <svg class="ui-icon ui-icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1610,9 +1786,11 @@ a { color: inherit; text-decoration: none; }
     });
   }
 
-  // ---------- Winter Holiday Snowflakes & Starlight (#snowCanvas) ----------
+  // ---------- Winter Holiday Snowflakes, Crystalline Stars, Fairy Lights & Night Sky (#snowCanvas) ----------
   const snowCanvas = document.getElementById('snowCanvas');
   const snowCtx = snowCanvas ? snowCanvas.getContext('2d') : null;
+  const fairyGarland = document.getElementById('fairyGarland');
+  const nightSkyStars = document.getElementById('nightSkyStars');
   let snowFlakes = [];
   let snowAnimId = null;
 
@@ -1622,6 +1800,86 @@ a { color: inherit; text-decoration: none; }
     return m === 11 || (m === 0 && d <= 14);
   }
 
+  function populateHolidayLights() {
+    if (fairyGarland && isWinterSeason()) {
+      const bulbCount = window.innerWidth < 640 ? 16 : 28;
+      const types = ['gold', 'rose', 'ice'];
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < bulbCount; i++) {
+        const bulb = document.createElement('span');
+        bulb.className = `fairy-bulb fairy-bulb--${types[i % types.length]}`;
+        bulb.style.animationDelay = `${(i % 6) * 0.35}s`;
+        frag.appendChild(bulb);
+      }
+      fairyGarland.appendChild(frag);
+    } else if (fairyGarland) {
+      fairyGarland.classList.add('hidden');
+    }
+
+    if (nightSkyStars) {
+      const starFrag = document.createDocumentFragment();
+      for (let i = 0; i < 28; i++) {
+        const st = document.createElement('span');
+        const size = 2 + (i % 3) * 1.4;
+        st.className = 'night-star';
+        st.style.width = `${size}px`;
+        st.style.height = `${size}px`;
+        st.style.left = `${4 + (i * 19) % 92}%`;
+        st.style.top = `${6 + (i * 29) % 86}%`;
+        st.style.animationDelay = `${(i % 7) * 0.4}s`;
+        starFrag.appendChild(st);
+      }
+      nightSkyStars.appendChild(starFrag);
+    }
+  }
+
+  function drawCrystallineFlake(ctx, x, y, r, rot, isGold) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+
+    if (isGold) {
+      // 4-point twinkling New Year starlight
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const ang = (Math.PI / 4) * i;
+        const rad = i % 2 === 0 ? r * 1.45 : r * 0.42;
+        const px = Math.cos(ang) * rad;
+        const py = Math.sin(ang) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#cf973e';
+      ctx.shadowColor = 'rgba(212, 170, 103, 0.85)';
+      ctx.shadowBlur = 10;
+      ctx.fill();
+    } else {
+      // 6-branch icy crystal snowflake clearly visible over alabaster paper
+      ctx.strokeStyle = '#7ea1d4';
+      ctx.lineWidth = Math.max(1.2, r * 0.16);
+      ctx.lineCap = 'round';
+      ctx.shadowColor = 'rgba(126, 161, 212, 0.45)';
+      ctx.shadowBlur = 4;
+
+      for (let i = 0; i < 6; i++) {
+        ctx.save();
+        ctx.rotate((Math.PI / 3) * i);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -r);
+        ctx.moveTo(0, -r * 0.58);
+        ctx.lineTo(-r * 0.28, -r * 0.82);
+        ctx.moveTo(0, -r * 0.58);
+        ctx.lineTo(r * 0.28, -r * 0.82);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    ctx.restore();
+  }
+
   function initSnowflakes() {
     if (!snowCanvas || !snowCtx || prefersReducedMotion || !isWinterSeason()) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1629,16 +1887,18 @@ a { color: inherit; text-decoration: none; }
     snowCanvas.height = window.innerHeight * dpr;
     snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = window.innerWidth < 640 ? 28 : 52;
+    const count = window.innerWidth < 640 ? 28 : 48;
     snowFlakes = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      r: 1.6 + Math.random() * 2.8,
-      vy: 0.45 + Math.random() * 0.9,
-      vx: (Math.random() - 0.5) * 0.35,
+      r: 5.5 + Math.random() * 6.5,
+      vy: 0.65 + Math.random() * 1.15,
+      vx: (Math.random() - 0.5) * 0.4,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.015,
       swayPhase: Math.random() * Math.PI * 2,
-      gold: i % 5 === 0,
-      alpha: 0.35 + Math.random() * 0.45
+      gold: i % 3 === 0,
+      alpha: 0.52 + Math.random() * 0.38
     }));
 
     if (!snowAnimId) snowAnimId = requestAnimationFrame(tickSnow);
@@ -1649,31 +1909,26 @@ a { color: inherit; text-decoration: none; }
     snowCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
     for (const f of snowFlakes) {
-      f.swayPhase += 0.015;
+      f.swayPhase += 0.016;
       f.y += f.vy;
-      f.x += f.vx + Math.sin(f.swayPhase) * 0.32;
+      f.x += f.vx + Math.sin(f.swayPhase) * 0.45;
+      f.rot += f.vr;
 
-      if (f.y > window.innerHeight + 10) {
-        f.y = -10;
+      if (f.y > window.innerHeight + 18) {
+        f.y = -18;
         f.x = Math.random() * window.innerWidth;
       }
-      if (f.x > window.innerWidth + 10) f.x = -10;
-      if (f.x < -10) f.x = window.innerWidth + 10;
+      if (f.x > window.innerWidth + 18) f.x = -18;
+      if (f.x < -18) f.x = window.innerWidth + 18;
 
-      snowCtx.save();
       snowCtx.globalAlpha = f.alpha;
-      snowCtx.beginPath();
-      snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      snowCtx.fillStyle = f.gold ? '#e8c47b' : '#ffffff';
-      snowCtx.shadowColor = f.gold ? 'rgba(212, 170, 103, 0.7)' : 'rgba(255, 255, 255, 0.9)';
-      snowCtx.shadowBlur = f.gold ? 8 : 6;
-      snowCtx.fill();
-      snowCtx.restore();
+      drawCrystallineFlake(snowCtx, f.x, f.y, f.r, f.rot, f.gold);
     }
 
     snowAnimId = requestAnimationFrame(tickSnow);
   }
 
+  populateHolidayLights();
   initSnowflakes();
   window.addEventListener('resize', () => {
     if (!snowCanvas || !snowCtx || !isWinterSeason() || prefersReducedMotion) return;
@@ -1789,7 +2044,8 @@ a { color: inherit; text-decoration: none; }
     }
   }
 
-  document.getElementById('fireworksBtn')?.addEventListener('click', () => launchFireworks(3));
+  document.getElementById('fireworksBtn')?.addEventListener('click', () => launchFireworks(4));
+  document.getElementById('stripFireworksBtn')?.addEventListener('click', () => launchFireworks(4));
   document.getElementById('studioFireworksBtn')?.addEventListener('click', () => launchFireworks(4));
   document.getElementById('winterFireworksBtn')?.addEventListener('click', () => launchFireworks(4));
   document.getElementById('nyCelebrateFireworksBtn')?.addEventListener('click', () => {
@@ -1804,6 +2060,9 @@ a { color: inherit; text-decoration: none; }
 
   // ---------- Winter Holidays Countdown & January 1st New Year Celebration ----------
   const revelionSection = document.getElementById('revelion');
+  const heroNyStrip = document.getElementById('heroNyStrip');
+  const heroNyBadge = document.getElementById('heroNyBadge');
+  const heroNyLive = document.getElementById('heroNyLive');
   const newYearCountdownBox = document.getElementById('newYearCountdownBox');
   const newYearGreetingBox = document.getElementById('newYearGreetingBox');
   const winterKickerText = document.getElementById('winterKickerText');
@@ -1815,6 +2074,11 @@ a { color: inherit; text-decoration: none; }
   let forceNewYearDemo = new URLSearchParams(window.location.search).get('demo') === 'anulnou';
   let newYearFireworksFired = false;
   let newYearBurstTimer = null;
+
+  // Welcoming New Year sparkle burst when visiting during the holiday season
+  if (isWinterSeason() && !prefersReducedMotion) {
+    setTimeout(() => launchFireworks(2), 750);
+  }
 
   function startNewYearFireworksShow() {
     if (newYearFireworksFired) return;
@@ -1845,6 +2109,7 @@ a { color: inherit; text-decoration: none; }
     const inWinter = isWinterSeason(now) || forceNewYearDemo;
 
     revelionSection.classList.toggle('hidden', !inWinter);
+    heroNyStrip?.classList.toggle('hidden', !inWinter);
     if (!inWinter) return;
 
     const showCelebration = isJan1 || forceNewYearDemo;
@@ -1856,6 +2121,8 @@ a { color: inherit; text-decoration: none; }
     if (showCelebration) {
       if (winterKickerText) winterKickerText.textContent = '1 Ianuarie • Anul Nou Fericit!';
       if (nyCelebrateYearEl) nyCelebrateYearEl.textContent = String(celebrateYear);
+      if (heroNyBadge) heroNyBadge.textContent = `🎆 1 Ianuarie • La mulți ani, ${celebrateYear}!`;
+      if (heroNyLive) heroNyLive.innerHTML = '<span>Un An Nou Magic! ✨</span>';
       startNewYearFireworksShow();
     } else {
       stopNewYearFireworksShow();
@@ -1864,17 +2131,26 @@ a { color: inherit; text-decoration: none; }
       const targetDate = new Date(targetYear, 0, 1, 0, 0, 0);
       const diff = Math.max(0, targetDate.getTime() - now.getTime());
 
+      const d = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      const h = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
+      const m = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
+      const s = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
+
       if (nyTargetYearEl) nyTargetYearEl.textContent = `Anul Nou ${targetYear}`;
       if (nyTargetNumEl) nyTargetNumEl.textContent = String(targetYear);
+      if (heroNyBadge) heroNyBadge.textContent = `❄️ Anul Nou ${targetYear} în:`;
+      if (heroNyLive) {
+        heroNyLive.innerHTML = `<span>${d}z</span><span>${h}h</span><span>${m}m</span><span>${s}s</span>`;
+      }
 
       const nyDays = document.getElementById('nyDays');
       const nyHours = document.getElementById('nyHours');
       const nyMinutes = document.getElementById('nyMinutes');
       const nySeconds = document.getElementById('nySeconds');
-      if (nyDays) nyDays.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-      if (nyHours) nyHours.textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, '0');
-      if (nyMinutes) nyMinutes.textContent = String(Math.floor(diff / 60000) % 60).padStart(2, '0');
-      if (nySeconds) nySeconds.textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
+      if (nyDays) nyDays.textContent = d;
+      if (nyHours) nyHours.textContent = h;
+      if (nyMinutes) nyMinutes.textContent = m;
+      if (nySeconds) nySeconds.textContent = s;
     }
   }
 
